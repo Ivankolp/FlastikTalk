@@ -444,78 +444,27 @@ public class TeamTalkService extends Service implements BluetoothHeadsetHelper.H
     }
 
     public boolean isAudioDucked() {
-        return isAudioDucked;
+        return false;
     }
 
     public float getAudioDuckingFactor() {
-        SharedPreferences pref = PreferenceManager.getDefaultSharedPreferences(getApplicationContext());
-        int levelPercent = 20;
-        try {
-            levelPercent = Integer.parseInt(pref.getString(Preferences.PREF_SOUNDSYSTEM_DUCKING_LEVEL, "20"));
-        } catch (Exception ignored) {}
-        return levelPercent / 100.0f;
+        return 1.0f;
     }
 
     public synchronized void checkAudioDucking() {
-        SharedPreferences pref = PreferenceManager.getDefaultSharedPreferences(getApplicationContext());
-        if (!pref.getBoolean(Preferences.PREF_SOUNDSYSTEM_DUCKING_ENABLED, false)) {
-            if (isAudioDucked) {
-                duckingHandler.removeCallbacks(unduckRunnable);
-                duckingHandler.removeCallbacks(duckingWatchdogRunnable);
-                setAudioDucked(false);
-            }
-            return;
-        }
-
-        if (this.mychannel == null || this.ttclient == null) {
-            this.talkingPeerUserIds.clear();
-        } else {
-            this.talkingPeerUserIds.removeIf(uid -> {
-                User u = this.users.get(uid);
-                return u == null || u.nChannelID != this.mychannel.nChannelID || (u.uUserState & 1) == 0;
-            });
-        }
-
-        String trigger = pref.getString(Preferences.PREF_SOUNDSYSTEM_DUCKING_TRIGGER, "all");
-        boolean voiceActive = false;
-        boolean peerTalking = !talkingPeerUserIds.isEmpty();
-        if ("all".equals(trigger)) {
-            voiceActive = isMyselfTalking || peerTalking;
-        } else if ("tx".equals(trigger)) {
-            voiceActive = isMyselfTalking;
-        } else if ("rx".equals(trigger)) {
-            voiceActive = peerTalking;
-        }
-
-        if (voiceActive) {
-            duckingHandler.removeCallbacks(unduckRunnable);
-            if (!isAudioDucked) {
-                setAudioDucked(true);
-            }
-            duckingHandler.removeCallbacks(duckingWatchdogRunnable);
-            duckingHandler.postDelayed(duckingWatchdogRunnable, 3500);
-        } else {
-            duckingHandler.removeCallbacks(duckingWatchdogRunnable);
-            if (isAudioDucked) {
-                duckingHandler.removeCallbacks(unduckRunnable);
-                duckingHandler.postDelayed(unduckRunnable, 1000);
-            }
-        }
+        // Audio ducking removed
     }
 
     private synchronized void setAudioDucked(boolean duck) {
-        if (this.isAudioDucked == duck) {
+        this.isAudioDucked = false;
+        this.originalMediaFileVolumes.clear();
+        if (duck) {
             return;
         }
-        this.isAudioDucked = duck;
-        float factor = getAudioDuckingFactor();
-
         for (AudioDuckingListener listener : audioDuckingListeners) {
             try {
-                listener.onAudioDuckingChanged(duck, factor);
-            } catch (Exception e) {
-                Log.e("bearware", "Error notifying ducking listener", e);
-            }
+                listener.onAudioDuckingChanged(false, 1.0f);
+            } catch (Exception ignored) {}
         }
 
         if (this.ttclient != null) {

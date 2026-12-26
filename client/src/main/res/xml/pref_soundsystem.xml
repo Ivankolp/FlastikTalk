@@ -20,28 +20,4 @@
         <org.nekit.ttproplus.gui.SeekBarPreference android:title="@string/pref_title_mediafile_volume" android:key="mediafilevolume_seekbar" android:summary="@string/pref_summary_mediafile_volume" android:defaultValue="15" />
         <org.nekit.ttproplus.gui.SeekBarPreference android:title="@string/pref_title_internal_audio_volume" android:key="internal_audio_gain_seekbar" android:summary="@string/pref_summary_internal_audio_volume" android:defaultValue="30" />
     </PreferenceCategory>
-
-    <PreferenceCategory android:title="@string/pref_cat_audio_ducking">
-        <org.nekit.ttproplus.gui.MaterialSwitchPreference
-            android:title="@string/pref_title_audio_ducking_enabled"
-            android:key="audio_ducking_enabled"
-            android:summary="@string/pref_summary_audio_ducking_enabled"
-            android:defaultValue="false" />
-        <org.nekit.ttproplus.gui.MaterialListPreference
-            android:title="@string/pref_title_audio_ducking_level"
-            android:key="audio_ducking_level"
-            android:summary="@string/pref_summary_audio_ducking_level"
-            android:dependency="audio_ducking_enabled"
-            android:defaultValue="30"
-            android:entries="@array/audio_ducking_level_entries"
-            android:entryValues="@array/audio_ducking_level_values" />
-        <org.nekit.ttproplus.gui.MaterialListPreference
-            android:title="@string/pref_title_audio_ducking_trigger"
-            android:key="audio_ducking_trigger"
-            android:summary="@string/pref_summary_audio_ducking_trigger"
-            android:dependency="audio_ducking_enabled"
-            android:defaultValue="all"
-            android:entries="@array/audio_ducking_trigger_entries"
-            android:entryValues="@array/audio_ducking_trigger_values" />
-    </PreferenceCategory>
 </PreferenceScreen>
