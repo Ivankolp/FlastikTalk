@@ -177,11 +177,8 @@ public class AudioCodecActivity extends AppCompatActivity {
         if (item.getItemId() == android.R.id.home) {
             saveCodecAndFinish();
             return true;
-        } else {
-            return super.onOptionsItemSelected(item);
         }
-        
-        return true;
+        return super.onOptionsItemSelected(item);
     }
     
     public class SectionsPagerAdapter extends FragmentPagerAdapter {
