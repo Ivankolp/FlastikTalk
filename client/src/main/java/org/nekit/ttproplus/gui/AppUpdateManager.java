@@ -44,7 +44,7 @@ import java.util.concurrent.atomic.AtomicBoolean;
 
 public class AppUpdateManager {
     private static final String TAG = "AppUpdateManager";
-    private static final String GITHUB_API_LATEST_RELEASE = "https://api.github.com/repos/nekit-wq/Teamtalk-next/releases/latest";
+    private static final String GITHUB_API_LATEST_RELEASE = "https://api.github.com/repos/Ivankolp/FlastikTalk/releases/latest";
     private static final ExecutorService executor = Executors.newSingleThreadExecutor();
     private static final Handler mainHandler = new Handler(Looper.getMainLooper());
 
@@ -59,6 +59,16 @@ public class AppUpdateManager {
                 HttpURLConnection conn = openConnectionFollowRedirects(url, "application/vnd.github.v3+json");
 
                 int responseCode = conn.getResponseCode();
+                if (responseCode == HttpURLConnection.HTTP_NOT_FOUND) {
+                    if (userInitiated) {
+                        mainHandler.post(() -> {
+                            if (!activity.isFinishing()) {
+                                Toast.makeText(activity, R.string.update_up_to_date, Toast.LENGTH_SHORT).show();
+                            }
+                        });
+                    }
+                    return;
+                }
                 if (responseCode != HttpURLConnection.HTTP_OK) {
                     Log.w(TAG, "GitHub API returned HTTP " + responseCode);
                     if (userInitiated) {
