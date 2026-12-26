@@ -358,18 +358,11 @@ public class PreferencesActivity extends PreferenceActivity implements TeamTalkC
                     title.setText(titleText);
                 }
 
-                CharSequence descText = header.getSummary(getResources());
                 if (desc != null) {
-                    if (!TextUtils.isEmpty(descText)) {
-                        desc.setText(descText);
-                        desc.setVisibility(View.VISIBLE);
-                    } else {
-                        desc.setVisibility(View.GONE);
-                    }
+                    desc.setVisibility(View.GONE);
                 }
 
-                String a11y = (titleText != null ? titleText.toString() : "")
-                        + (TextUtils.isEmpty(descText) ? "" : ", " + descText);
+                String a11y = titleText != null ? titleText.toString() : "";
                 view.setContentDescription(a11y);
                 view.setOnClickListener(v -> onHeaderClick(header, position));
             }
@@ -618,18 +611,17 @@ public class PreferencesActivity extends PreferenceActivity implements TeamTalkC
             TTSWrapper tts = new TTSWrapper(getActivity().getBaseContext(), prefs.getString("pref_speech_engine", TTSWrapper.defaultEngineName));
             List<TextToSpeech.EngineInfo> engines = tts.getEngines();
             ListPreference enginePrefs = (ListPreference) findPreference("pref_speech_engine");
-            ArrayList<String> entries = new ArrayList<>();
-            ArrayList<String> values = new ArrayList<>();
-            for (TextToSpeech.EngineInfo info : engines) {
-                entries.add(info.label);
-                values.add(info.name);
-            }
-            enginePrefs.setEntries((CharSequence[]) entries.toArray(new CharSequence[engines.size()]));
-            enginePrefs.setEntryValues((CharSequence[]) values.toArray(new CharSequence[engines.size()]));
-            if (Build.VERSION.SDK_INT <= 26) {
-                SwitchPreference mTtsPref = (SwitchPreference) findPreference("pref_a11y_volume");
-                PreferenceCategory mTtsCat = (PreferenceCategory) findPreference("tts_def");
-                mTtsCat.removePreference(mTtsPref);
+            if (enginePrefs != null) {
+                ArrayList<String> entries = new ArrayList<>();
+                ArrayList<String> values = new ArrayList<>();
+                entries.add(getString(R.string.tts_engine_system_default));
+                values.add("");
+                for (TextToSpeech.EngineInfo info : engines) {
+                    entries.add(info.label);
+                    values.add(info.name);
+                }
+                enginePrefs.setEntries(entries.toArray(new CharSequence[0]));
+                enginePrefs.setEntryValues(values.toArray(new CharSequence[0]));
             }
         }
 
@@ -1229,7 +1221,7 @@ public class PreferencesActivity extends PreferenceActivity implements TeamTalkC
                     String text = CrashHistoryManager.getAllCrashesFormatted(activity);
                     Intent intent = new Intent(Intent.ACTION_SEND);
                     intent.setType("text/plain");
-                    intent.putExtra(Intent.EXTRA_SUBJECT, "TeamTalk Next Crash Log");
+                    intent.putExtra(Intent.EXTRA_SUBJECT, "Flastik Talk Crash Log");
                     intent.putExtra(Intent.EXTRA_TEXT, text);
                     startActivity(Intent.createChooser(intent, getString(R.string.pref_debug_share_all)));
                     return true;

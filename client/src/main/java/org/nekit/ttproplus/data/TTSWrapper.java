@@ -18,7 +18,7 @@ import java.util.concurrent.atomic.AtomicLong;
 
 public class TTSWrapper {
     private static final String TAG = "bearware";
-    public static final String defaultEngineName = "com.google.android.tts";
+    public static final String defaultEngineName = "";
     private static final AtomicLong sUtteranceCounter = new AtomicLong(0);
 
     private Context mContext;
@@ -72,6 +72,11 @@ public class TTSWrapper {
         this.mTtsReady = (status == TextToSpeech.SUCCESS);
         if (this.mTtsReady && this.tts != null) {
             try {
+                // Always use multimedia stream for TTS output
+                this.tts.setAudioAttributes(new AudioAttributes.Builder()
+                    .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
+                    .setUsage(AudioAttributes.USAGE_MEDIA)
+                    .build());
                 SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(this.mContext);
                 String behavior = prefs.getString("pref_tts_language_behavior", "follow_app");
                 if ("follow_app".equals(behavior)) {
@@ -139,9 +144,10 @@ public class TTSWrapper {
             return;
         }
         try {
+            // Always use multimedia stream
             this.tts.setAudioAttributes(new AudioAttributes.Builder()
                 .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
-                .setUsage(bEnable ? AudioAttributes.USAGE_ASSISTANCE_ACCESSIBILITY : AudioAttributes.USAGE_MEDIA)
+                .setUsage(AudioAttributes.USAGE_MEDIA)
                 .build());
         } catch (Exception e) {
             Log.e(TAG, "Failed to set TTS audio attributes", e);
@@ -169,16 +175,6 @@ public class TTSWrapper {
     public void speak(String text) {
         if (this.mMuted || text == null || text.trim().isEmpty()) {
             return;
-        }
-        if (Boolean.TRUE.equals(this.useAnnouncements) && this.mContext != null) {
-            AccessibilityManager manager = (AccessibilityManager) this.mContext.getSystemService(Context.ACCESSIBILITY_SERVICE);
-            if (manager != null && manager.isEnabled()) {
-                AccessibilityEvent e = AccessibilityEvent.obtain();
-                e.setEventType(AccessibilityEvent.TYPE_ANNOUNCEMENT);
-                e.getText().add(text);
-                manager.sendAccessibilityEvent(e);
-                return;
-            }
         }
         if (!this.mTtsReady || this.tts == null) {
             Log.d(TAG, "TTS not ready, queuing: " + text);

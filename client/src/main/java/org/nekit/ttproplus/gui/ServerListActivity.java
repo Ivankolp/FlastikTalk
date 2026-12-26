@@ -337,7 +337,7 @@ public class ServerListActivity extends AppCompatActivity
         if (tabLayoutServers != null) tabLayoutServers.setVisibility(View.VISIBLE);
         if (tabLayoutSettings != null) tabLayoutSettings.setVisibility(View.GONE);
         if (tabLayoutProfile != null) tabLayoutProfile.setVisibility(View.GONE);
-        if (fabAddServer != null) fabAddServer.show();
+        if (fabAddServer != null) fabAddServer.hide();
     }
 
     private void setupRecyclerView() {
@@ -347,14 +347,7 @@ public class ServerListActivity extends AppCompatActivity
         recyclerView.addOnScrollListener(new RecyclerView.OnScrollListener() {
             @Override
             public void onScrolled(@NonNull RecyclerView rv, int dx, int dy) {
-                ExtendedFloatingActionButton fab = findViewById(R.id.fab_add_server);
-                if (fab != null) {
-                    if (dy > 4 && fab.isExtended()) {
-                        fab.shrink();
-                    } else if (dy < -4 && !fab.isExtended()) {
-                        fab.extend();
-                    }
-                }
+                // FAB hidden: add server action stays in top toolbar only
             }
         });
         updateEmptyView();
@@ -1906,7 +1899,7 @@ public class ServerListActivity extends AppCompatActivity
                 if (tabLayoutServers != null) tabLayoutServers.setVisibility(View.VISIBLE);
                 if (tabLayoutSettings != null) tabLayoutSettings.setVisibility(View.GONE);
                 if (tabLayoutProfile != null) tabLayoutProfile.setVisibility(View.GONE);
-                if (fabAddServer != null) fabAddServer.show();
+                if (fabAddServer != null) fabAddServer.hide();
                 setTitle(R.string.title_activity_server_list);
                 invalidateOptionsMenu();
                 return true;

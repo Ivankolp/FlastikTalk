@@ -110,6 +110,11 @@ public class UserAccountsActivity extends AppCompatActivity implements
             startActivity(intent);
         });
 
+        accountsListView.setOnItemClickListener((parent, view, position, id) -> {
+            UserAccount account = filteredAccounts.get(position);
+            openAccountEditor(account, true);
+        });
+
         accountsListView.setOnItemLongClickListener((parent, view, position, id) -> {
             UserAccount account = filteredAccounts.get(position);
             showAccountOptions(account);
@@ -234,10 +239,22 @@ public class UserAccountsActivity extends AppCompatActivity implements
         adapter.notifyDataSetChanged();
     }
 
+    private void openAccountEditor(UserAccount account, boolean isEdit) {
+        Intent intent = new Intent(this, UserAccountEditActivity.class);
+        intent.putExtra(UserAccountEditActivity.EXTRA_IS_VIEW, false);
+        intent.putExtra(UserAccountEditActivity.EXTRA_IS_EDIT, isEdit);
+        intent.putExtra(UserAccountEditActivity.EXTRA_USERNAME, account.szUsername);
+        intent.putExtra(UserAccountEditActivity.EXTRA_PASSWORD, account.szPassword);
+        intent.putExtra(UserAccountEditActivity.EXTRA_USERTYPE, account.uUserType);
+        intent.putExtra(UserAccountEditActivity.EXTRA_USERRIGHTS, account.uUserRights);
+        intent.putExtra(UserAccountEditActivity.EXTRA_NOTE, account.szNote);
+        intent.putExtra(UserAccountEditActivity.EXTRA_INIT_CHANNEL, account.szInitChannel);
+        intent.putExtra(UserAccountEditActivity.EXTRA_OPERATOR_CHANNELS, account.autoOperatorChannels);
+        startActivity(intent);
+    }
+
     private void showAccountOptions(UserAccount account) {
         String[] options = {
-            getString(R.string.action_account_properties),
-            getString(R.string.action_edit),
             getString(R.string.action_export_tt),
             getString(R.string.action_delete),
         };
@@ -248,21 +265,9 @@ public class UserAccountsActivity extends AppCompatActivity implements
     }
 
     private void handleAccountOption(UserAccount account, int which) {
-        if (which == 0 || which == 1) {
-            Intent intent = new Intent(this, UserAccountEditActivity.class);
-            intent.putExtra(UserAccountEditActivity.EXTRA_IS_VIEW, which == 0);
-            intent.putExtra(UserAccountEditActivity.EXTRA_IS_EDIT, which == 1);
-            intent.putExtra(UserAccountEditActivity.EXTRA_USERNAME, account.szUsername);
-            intent.putExtra(UserAccountEditActivity.EXTRA_PASSWORD, account.szPassword);
-            intent.putExtra(UserAccountEditActivity.EXTRA_USERTYPE, account.uUserType);
-            intent.putExtra(UserAccountEditActivity.EXTRA_USERRIGHTS, account.uUserRights);
-            intent.putExtra(UserAccountEditActivity.EXTRA_NOTE, account.szNote);
-            intent.putExtra(UserAccountEditActivity.EXTRA_INIT_CHANNEL, account.szInitChannel);
-            intent.putExtra(UserAccountEditActivity.EXTRA_OPERATOR_CHANNELS, account.autoOperatorChannels);
-            startActivity(intent);
-        } else if (which == 2) {
+        if (which == 0) {
             exportAccountTT(account);
-        } else if (which == 3) {
+        } else if (which == 1) {
             confirmDelete(account);
         }
     }

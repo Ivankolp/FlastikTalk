@@ -84,7 +84,7 @@ public class CrashHistoryManager {
 
         String dateStr = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.getDefault()).format(new Date());
         String abiStr = Build.SUPPORTED_ABIS != null && Build.SUPPORTED_ABIS.length > 0 ? Build.SUPPORTED_ABIS[0] : "unknown";
-        return "TeamTalk Next v" + versionName + " (" + versionCode + ")\n"
+        return "Flastik Talk v" + versionName + " (" + versionCode + ")\n"
                 + "Device: " + Build.MANUFACTURER + " " + Build.MODEL + " (" + Build.DEVICE + ")\n"
                 + "Android: " + Build.VERSION.RELEASE + " (SDK " + Build.VERSION.SDK_INT + ")\n"
                 + "ABI: " + abiStr + "\n"
@@ -200,7 +200,7 @@ public class CrashHistoryManager {
         }
         StringBuilder sb = new StringBuilder();
         sb.append("==================================================\n");
-        sb.append("       TEAMTALK NEXT — ЖУРНАЛ ОШИБОК И ВЫЛЕТОВ\n");
+        sb.append("       FLASTIK TALK — ЖУРНАЛ ОШИБОК И ВЫЛЕТОВ\n");
         sb.append("==================================================\n");
         sb.append("Всего записей: ").append(list.size()).append("\n");
         sb.append("Сгенерировано: ").append(new SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.getDefault()).format(new Date())).append("\n\n");

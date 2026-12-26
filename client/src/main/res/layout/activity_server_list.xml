@@ -93,7 +93,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
                         android:clipToPadding="false"
-                        android:paddingBottom="96dp"
+                        android:paddingBottom="16dp"
                         android:scrollbars="vertical" />
 
                     <TextView
@@ -578,7 +578,7 @@
 
     </LinearLayout>
 
-    <!-- Material 3 Extended Floating Action Button -->
+    <!-- Material 3 Extended Floating Action Button (hidden: add button kept only in top toolbar) -->
     <com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
         android:id="@+id/fab_add_server"
         android:layout_width="wrap_content"
@@ -586,6 +586,7 @@
         android:layout_gravity="bottom|end"
         android:layout_marginEnd="16dp"
         android:layout_marginBottom="16dp"
+        android:visibility="gone"
         android:text="@string/action_new_server"
         android:contentDescription="@string/action_new_server"
         android:textColor="?attr/colorOnPrimary"

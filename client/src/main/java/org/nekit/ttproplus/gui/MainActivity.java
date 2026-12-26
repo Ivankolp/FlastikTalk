@@ -1137,8 +1137,8 @@ public class MainActivity extends AppCompatActivity implements TeamTalkConnectio
         getWindow().getDecorView().setKeepScreenOn(((Boolean) this.prefs.get("keep_screen_on_checkbox", false)).booleanValue());
         createStatusTimer();
         if (this.ttsWrapper != null) {
-            this.ttsWrapper.useAnnouncements = (Boolean) this.prefs.get("pref_use_announcements", false);
-            this.ttsWrapper.setAccessibilityStream(((Boolean) this.prefs.get("pref_a11y_volume", false)).booleanValue());
+            this.ttsWrapper.useAnnouncements = false;
+            this.ttsWrapper.setAccessibilityStream(false);
             this.ttsWrapper.switchEngine((String) this.prefs.get("pref_speech_engine", TTSWrapper.defaultEngineName));
         }
         if (this.privateChatsFragment != null) {
