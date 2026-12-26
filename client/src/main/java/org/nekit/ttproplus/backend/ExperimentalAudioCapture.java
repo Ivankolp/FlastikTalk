@@ -59,6 +59,33 @@ public final class ExperimentalAudioCapture {
 
     private volatile boolean running = false;
     private volatile boolean active = false;
+    private volatile boolean suspendedForExternalRecorder = false;
+    private AudioManager.AudioRecordingCallback globalRecordingCallback;
+    private Config suspendedConfig;
+    private final Runnable resumeAfterExternalRunnable = new Runnable() {
+        @Override
+        public void run() {
+            synchronized (ExperimentalAudioCapture.this.lock) {
+                if (!ExperimentalAudioCapture.this.suspendedForExternalRecorder) {
+                    return;
+                }
+                if (isAnotherAppRecording()) {
+                    ExperimentalAudioCapture.this.mainHandler.postDelayed(this, 400L);
+                    return;
+                }
+                ExperimentalAudioCapture.this.suspendedForExternalRecorder = false;
+                Config cfg = ExperimentalAudioCapture.this.suspendedConfig;
+                ExperimentalAudioCapture.this.suspendedConfig = null;
+                if (cfg != null && !ExperimentalAudioCapture.this.ttclients.isEmpty()) {
+                    try {
+                        start(null, cfg);
+                    } catch (Throwable t) {
+                        Log.w(TAG, "Failed to resume capture after external recorder", t);
+                    }
+                }
+            }
+        }
+    };
     private volatile int activeChannels = 0;
     private volatile int activeSampleRate = 0;
     private volatile long lastCaptureActivityUptimeMs = 0;
@@ -437,7 +464,7 @@ public final class ExperimentalAudioCapture {
         }
         if (threadToJoin != null && threadToJoin != Thread.currentThread()) {
             try {
-                threadToJoin.join(300L);
+                threadToJoin.join(500L);
             } catch (InterruptedException ignored) {
             }
         }
@@ -448,7 +475,106 @@ public final class ExperimentalAudioCapture {
     }
 
     public void shutdown() {
+        this.suspendedForExternalRecorder = false;
+        this.suspendedConfig = null;
+        this.mainHandler.removeCallbacks(this.resumeAfterExternalRunnable);
+        unregisterGlobalRecordingCallback();
         stop(true);
+    }
+
+    private boolean isAnotherAppRecording() {
+        if (Build.VERSION.SDK_INT < 24 || this.audioManager == null) {
+            return false;
+        }
+        try {
+            List<AudioRecordingConfiguration> configs = this.audioManager.getActiveRecordingConfigurations();
+            if (configs == null || configs.isEmpty()) {
+                return false;
+            }
+            int mySessionId = (this.captureSession != null && this.captureSession.audioRecord != null)
+                    ? this.captureSession.audioRecord.getAudioSessionId() : -1;
+            int myInternalId = (this.captureSession != null && this.captureSession.internalAudioRecord != null)
+                    ? this.captureSession.internalAudioRecord.getAudioSessionId() : -1;
+            for (AudioRecordingConfiguration cfg : configs) {
+                if (cfg == null) continue;
+                int sid = cfg.getClientAudioSessionId();
+                if (sid != mySessionId && sid != myInternalId) {
+                    return true;
+                }
+                if (Build.VERSION.SDK_INT >= 29 && sid == mySessionId && cfg.isClientSilenced()) {
+                    return true;
+                }
+            }
+        } catch (Throwable ignored) {}
+        return false;
+    }
+
+    private void registerGlobalRecordingCallback() {
+        if (Build.VERSION.SDK_INT < 24 || this.audioManager == null || this.globalRecordingCallback != null) {
+            return;
+        }
+        try {
+            this.globalRecordingCallback = new AudioManager.AudioRecordingCallback() {
+                @Override
+                public void onRecordingConfigChanged(List<AudioRecordingConfiguration> configs) {
+                    if (configs == null) return;
+                    boolean externalActive = false;
+                    boolean mySilenced = false;
+                    int mySessionId = (captureSession != null && captureSession.audioRecord != null)
+                            ? captureSession.audioRecord.getAudioSessionId() : -1;
+                    int myInternalId = (captureSession != null && captureSession.internalAudioRecord != null)
+                            ? captureSession.internalAudioRecord.getAudioSessionId() : -1;
+                    for (AudioRecordingConfiguration cfg : configs) {
+                        if (cfg == null) continue;
+                        int sid = cfg.getClientAudioSessionId();
+                        if (sid != mySessionId && sid != myInternalId) {
+                            externalActive = true;
+                        } else if (Build.VERSION.SDK_INT >= 29 && sid == mySessionId && cfg.isClientSilenced()) {
+                            mySilenced = true;
+                        }
+                    }
+                    if ((externalActive || mySilenced) && running && !suspendedForExternalRecorder) {
+                        Log.i(TAG, "External app recording detected (external=" + externalActive + ", silenced=" + mySilenced + "), releasing hardware mic immediately");
+                        CaptureSession toRelease = null;
+                        Thread thToJoin = null;
+                        synchronized (lock) {
+                            if (running && !suspendedForExternalRecorder) {
+                                suspendedForExternalRecorder = true;
+                                suspendedConfig = activeConfig;
+                                toRelease = stopLocked(false);
+                                thToJoin = captureThread;
+                                captureThread = null;
+                            }
+                        }
+                        if (toRelease != null) {
+                            toRelease.stopAndRelease();
+                        }
+                        if (thToJoin != null && thToJoin != Thread.currentThread()) {
+                            try {
+                                thToJoin.join(350L);
+                            } catch (InterruptedException ignored) {}
+                        }
+                        mainHandler.removeCallbacks(resumeAfterExternalRunnable);
+                        mainHandler.postDelayed(resumeAfterExternalRunnable, 600L);
+                    } else if (!externalActive && !mySilenced && suspendedForExternalRecorder) {
+                        mainHandler.removeCallbacks(resumeAfterExternalRunnable);
+                        mainHandler.postDelayed(resumeAfterExternalRunnable, 350L);
+                    }
+                }
+            };
+            this.audioManager.registerAudioRecordingCallback(this.globalRecordingCallback, this.mainHandler);
+        } catch (Throwable t) {
+            Log.w(TAG, "Failed to register global AudioRecordingCallback", t);
+        }
+    }
+
+    private void unregisterGlobalRecordingCallback() {
+        if (Build.VERSION.SDK_INT >= 24 && this.audioManager != null && this.globalRecordingCallback != null) {
+            try {
+                this.audioManager.unregisterAudioRecordingCallback(this.globalRecordingCallback);
+            } catch (Throwable ignored) {}
+            this.globalRecordingCallback = null;
+        }
     }
 
     private CaptureSession stopLocked(boolean flushBlank) {
@@ -947,6 +1073,7 @@ public final class ExperimentalAudioCapture {
             if (session.audioRecord.getRecordingState() != AudioRecord.RECORDSTATE_RECORDING) {
                 return false;
             }
+            registerGlobalRecordingCallback();
             if (Build.VERSION.SDK_INT >= 29) {
                 AudioManager.AudioRecordingCallback callback = new AudioManager.AudioRecordingCallback() {
                     private boolean wasSilenced = false;

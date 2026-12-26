@@ -586,9 +586,8 @@ public class TeamTalkService extends Service implements BluetoothHeadsetHelper.H
             stopRecording();
         }
         syncToUserCache();
+        releaseMicrophoneAndAudioMode();
         if (this.ttclient != null) {
-            this.ttclient.closeSoundInputDevice();
-            this.ttclient.closeSoundOutputDevice();
             this.ttclient.disconnect();
         }
         this.ttserver = null;
@@ -779,6 +778,63 @@ public class TeamTalkService extends Service implements BluetoothHeadsetHelper.H
         return this.mBinder;
     }
 
+    public void releaseMicrophoneAndAudioMode() {
+        this.experimentalVoiceTransmissionRequested = false;
+        this.voiceActivationRequested = false;
+        this.isMyselfTalking = false;
+        this.experimentalAudioSessionModeApplied = false;
+        if (this.experimentalAudioCapture != null) {
+            try {
+                this.experimentalAudioCapture.shutdown();
+            } catch (Throwable ignored) {}
+        }
+        if (this.ttclient != null) {
+            try {
+                this.ttclient.enableVoiceTransmission(false);
+            } catch (Throwable ignored) {}
+            try {
+                this.ttclient.enableVoiceActivation(false);
+            } catch (Throwable ignored) {}
+            try {
+                this.ttclient.closeSoundInputDevice();
+            } catch (Throwable ignored) {}
+            try {
+                this.ttclient.closeSoundOutputDevice();
+            } catch (Throwable ignored) {}
+        }
+        if (this.bluetoothHeadsetHelper != null) {
+            try {
+                this.bluetoothHeadsetHelper.stop();
+            } catch (Throwable ignored) {}
+        }
+        if (this.audioManager != null) {
+            try {
+                this.audioManager.setSpeakerphoneOn(false);
+            } catch (Throwable ignored) {}
+            try {
+                if (this.audioManager.isBluetoothScoOn()) {
+                    this.audioManager.stopBluetoothSco();
+                    this.audioManager.setBluetoothScoOn(false);
+                }
+            } catch (Throwable ignored) {}
+            try {
+                if (Build.VERSION.SDK_INT >= 31) {
+                    this.audioManager.clearCommunicationDevice();
+                }
+            } catch (Throwable ignored) {}
+            try {
+                this.audioManager.setMode(AudioManager.MODE_NORMAL);
+            } catch (Throwable ignored) {}
+        }
+    }
+
+    @Override
+    public void onTaskRemoved(Intent rootIntent) {
+        releaseMicrophoneAndAudioMode();
+        releaseServiceLocks();
+        super.onTaskRemoved(rootIntent);
+    }
+
     @Override
     public void onDestroy() {
         if (sInstance == this) sInstance = null;
@@ -798,15 +854,13 @@ public class TeamTalkService extends Service implements BluetoothHeadsetHelper.H
             this.screenShareManager.stopShare();
             this.screenShareManager = null;
         }
-        if (this.experimentalAudioCapture != null) {
-            this.experimentalAudioCapture.shutdown();
-            this.experimentalAudioCapture = null;
-        }
         stopRecording();
         if (this.ttclient != null && this.isStreamingMedia) {
             this.ttclient.stopStreamingMediaFileToChannel();
             this.isStreamingMedia = false;
         }
+        releaseMicrophoneAndAudioMode();
+        this.experimentalAudioCapture = null;
         unregisterNetworkCallback();
         stopEventLoop();
         this.mEventHandler.unregisterListener(this);
@@ -821,8 +875,6 @@ public class TeamTalkService extends Service implements BluetoothHeadsetHelper.H
         }
         AudioEffectsManager.getInstance(this).release();
         if (this.ttclient != null) {
-            this.ttclient.closeSoundInputDevice();
-            this.ttclient.closeSoundOutputDevice();
             this.ttclient.closeTeamTalk();
         }
         displayNotification(false);

@@ -5,24 +5,15 @@
         <org.nekit.ttproplus.gui.MaterialPreference
             android:key="pref_about_client_version"
             android:title="@string/about_client_version_title"
-            android:summary="5.29.5 (450)" />
+            android:summary="5.29.8 (454)" />
         <org.nekit.ttproplus.gui.MaterialPreference
             android:key="pref_about_dll_version"
             android:title="@string/about_dll_version_title"
-            android:summary="5.29.5" />
-        <org.nekit.ttproplus.gui.MaterialPreference android:enabled="false" android:title="@string/pref_fork_desc_title" android:summary="@string/pref_fork_desc_summary" />
-        <org.nekit.ttproplus.gui.MaterialPreference android:title="@string/pref_source_code_title" android:summary="https://github.com/nekit-wq/Teamtalk-next">
-            <intent android:action="android.intent.action.VIEW" android:data="https://github.com/nekit-wq/Teamtalk-next" />
+            android:summary="5.29.8" />
+        <org.nekit.ttproplus.gui.MaterialPreference
+            android:title="@string/pref_source_code_title"
+            android:summary="https://github.com/Ivankolp/FlastikTalk">
+            <intent android:action="android.intent.action.VIEW" android:data="https://github.com/Ivankolp/FlastikTalk" />
         </org.nekit.ttproplus.gui.MaterialPreference>
-    </PreferenceCategory>
-    <PreferenceCategory android:title="@string/pref_title_contrib">
-        <org.nekit.ttproplus.gui.MaterialPreference android:enabled="false" android:title="NEKIT" />
-        <org.nekit.ttproplus.gui.MaterialPreference android:enabled="false" android:title="flastik" />
-    </PreferenceCategory>
-    <PreferenceCategory android:title="@string/pref_title_translator">
-        <org.nekit.ttproplus.gui.MaterialPreference android:enabled="false" android:title="@string/text_translator" />
-    </PreferenceCategory>
-    <PreferenceCategory android:title="@string/pref_title_libraries">
-        <org.nekit.ttproplus.gui.MaterialPreference android:enabled="false" android:summary="ACE, FFmpeg, Ogg, OpenSSL, Opus, Opus-tools, Speex, SpeexDSP, WebM, Zlib" />
     </PreferenceCategory>
 </PreferenceScreen>
