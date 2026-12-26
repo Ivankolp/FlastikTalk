@@ -11,7 +11,7 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
-import javax.annotation.Nonnull;
+import androidx.annotation.NonNull;
 import org.schabi.newpipe.extractor.InfoItem;
 import org.schabi.newpipe.extractor.ListExtractor;
 import org.schabi.newpipe.extractor.NewPipe;
@@ -149,7 +149,7 @@ public final class YouTubeExtractorHelper {
 
     private static final class SimpleHttpDownloader extends Downloader {
         @Override
-        public Response execute(@Nonnull Request request) throws java.io.IOException, ReCaptchaException {
+        public Response execute(@NonNull Request request) throws java.io.IOException, ReCaptchaException {
             HttpURLConnection conn = null;
             try {
                 URL url = new URL(request.url());

@@ -466,45 +466,6 @@ public class TeamTalkService extends Service implements BluetoothHeadsetHelper.H
                 listener.onAudioDuckingChanged(false, 1.0f);
             } catch (Exception ignored) {}
         }
-
-        if (this.ttclient != null) {
-            SharedPreferences pref = PreferenceManager.getDefaultSharedPreferences(getApplicationContext());
-            int defaultMf = pref.getInt(Preferences.PREF_SOUNDSYSTEM_MEDIAFILE_VOLUME, 50);
-            if (duck) {
-                if (this.mychannel != null) {
-                    for (User u : this.users.values()) {
-                        if (u.nChannelID == this.mychannel.nChannelID) {
-                            int basePercent;
-                            if (originalMediaFileVolumes.containsKey(u.nUserID)) {
-                                basePercent = originalMediaFileVolumes.get(u.nUserID);
-                            } else {
-                                basePercent = u.nVolumeMediaFile > 0 ? Utils.refVolumeToPercent(u.nVolumeMediaFile) : defaultMf;
-                                originalMediaFileVolumes.put(u.nUserID, basePercent);
-                            }
-                            int targetPercent = Math.max(0, Math.min(100, Math.round(basePercent * factor)));
-                            this.ttclient.setUserVolume(u.nUserID, 4, Utils.refVolume(targetPercent));
-                        }
-                    }
-                }
-            } else {
-                if (this.mychannel != null) {
-                    for (User u : this.users.values()) {
-                        if (u.nChannelID == this.mychannel.nChannelID) {
-                            int origVol = originalMediaFileVolumes.containsKey(u.nUserID)
-                                    ? originalMediaFileVolumes.get(u.nUserID)
-                                    : (u.nVolumeMediaFile > 0 ? Utils.refVolumeToPercent(u.nVolumeMediaFile) : defaultMf);
-                            this.ttclient.setUserVolume(u.nUserID, 4, Utils.refVolume(origVol));
-                        }
-                    }
-                }
-                for (Map.Entry<Integer, Integer> entry : originalMediaFileVolumes.entrySet()) {
-                    int uid = entry.getKey();
-                    int origVol = entry.getValue();
-                    this.ttclient.setUserVolume(uid, 4, Utils.refVolume(origVol));
-                }
-                originalMediaFileVolumes.clear();
-            }
-        }
     }
 
     public void resetState() {
