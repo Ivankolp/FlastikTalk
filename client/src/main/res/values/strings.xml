@@ -1708,4 +1708,12 @@ By: %3$s"</string>
     <string name="text_cmd_userleftchan_female">has left the channel</string>
     <string name="export_tt_nickname_hint">Nickname (optional, leave empty to keep user default)</string>
     <string name="tts_engine_system_default">System TTS (default)</string>
+    <string name="yt_search_or_url_hint">URL or YouTube search query</string>
+    <string name="btn_yt_search">Search YouTube</string>
+    <string name="btn_yt_prev">Previous</string>
+    <string name="btn_yt_next">Next</string>
+    <string name="yt_searching">Searching YouTube...</string>
+    <string name="yt_no_results">No results found</string>
+    <string name="yt_search_error">YouTube search failed</string>
+    <string name="yt_resolving">Getting audio stream...</string>
 </resources>

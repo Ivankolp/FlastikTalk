@@ -1704,4 +1704,12 @@
     <string name="text_cmd_userleftchan_female">покинула канал</string>
     <string name="export_tt_nickname_hint">Псевдоним (необязательно, пусто — оставить ник пользователя)</string>
     <string name="tts_engine_system_default">Системный (по умолчанию)</string>
+    <string name="yt_search_or_url_hint">Ссылка или название для поиска на YouTube</string>
+    <string name="btn_yt_search">Найти на YouTube</string>
+    <string name="btn_yt_prev">Предыдущий</string>
+    <string name="btn_yt_next">Следующий</string>
+    <string name="yt_searching">Поиск на YouTube...</string>
+    <string name="yt_no_results">Ничего не найдено</string>
+    <string name="yt_search_error">Ошибка поиска на YouTube</string>
+    <string name="yt_resolving">Получаю аудиопоток...</string>
 </resources>

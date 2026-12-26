@@ -93,6 +93,7 @@ dependencies {
     implementation libs.androidx.preference
     implementation libs.androidx.viewpager
     implementation libs.material
+    implementation libs.newpipe.extractor
     implementation files('libs/TeamTalk5.jar')
 
     testImplementation libs.junit
