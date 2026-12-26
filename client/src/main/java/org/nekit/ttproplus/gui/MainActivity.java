@@ -675,10 +675,6 @@ public class MainActivity extends AppCompatActivity implements TeamTalkConnectio
             showJoinChannelByIdDialog();
             return true;
         }
-        if (itemId == R.id.action_plugins) {
-            startActivity(new Intent(this, (Class<?>) PluginManagerActivity.class));
-            return true;
-        }
         if (itemId == R.id.action_newchannel) {
             Intent intent2 = new Intent(this, (Class<?>) ChannelPropActivity.class);
             int parent_chan_id = getClient().getRootChannelID();
@@ -2208,31 +2204,6 @@ public class MainActivity extends AppCompatActivity implements TeamTalkConnectio
                 return;
             }
 
-            // Slash command handling for plugins
-            if (text.startsWith("/")) {
-                final int myChannelId = this.mainActivity.getClient().getMyChannelID();
-                final int myUserId = this.mainActivity.getClient().getMyUserID();
-                org.nekit.ttproplus.plugin.PluginCommandSender sender = new org.nekit.ttproplus.plugin.PluginCommandSender() {
-                    @Override
-                    public void sendMessage(String message) {
-                        if (mainActivity != null && message != null) {
-                            mainActivity.runOnUiThread(() -> Toast.makeText(mainActivity, message, Toast.LENGTH_LONG).show());
-                        }
-                    }
-                    @Override
-                    public boolean isLocalUser() { return true; }
-                    @Override
-                    public int getSenderUserId() { return myUserId; }
-                    @Override
-                    public int getChannelId() { return myChannelId; }
-                };
-
-                if (org.nekit.ttproplus.plugin.PluginManager.getInstance().handleCommand(text, sender)) {
-                    this.newmsg.setText("");
-                    return;
-                }
-            }
-
             MyTextMessage textmsg = new MyTextMessage();
             textmsg.nMsgType = 2;
             textmsg.nChannelID = this.mainActivity.getClient().getMyChannelID();
@@ -2241,9 +2212,6 @@ public class MainActivity extends AppCompatActivity implements TeamTalkConnectio
             Iterator<MyTextMessage> it = textmsg.split().iterator();
             while (it.hasNext()) {
                 MyTextMessage m = it.next();
-                if (org.nekit.ttproplus.plugin.PluginManager.getInstance().onTextMessageSending(m)) {
-                    continue;
-                }
                 cmdid = this.mainActivity.getClient().doTextMessage(m);
             }
             MainActivity mainActivity = this.mainActivity;

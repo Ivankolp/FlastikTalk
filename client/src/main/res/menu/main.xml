@@ -123,13 +123,6 @@
         </menu>
     </item>
 
-    <!-- Plugins -->
-    <item
-        android:id="@+id/action_plugins"
-        android:orderInCategory="900"
-        app:showAsAction="never"
-        android:title="@string/action_plugins"/>
-
     <!-- Settings at root -->
     <item
         android:id="@+id/action_settings"

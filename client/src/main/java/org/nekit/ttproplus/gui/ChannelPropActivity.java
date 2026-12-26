@@ -86,10 +86,18 @@ implements TeamTalkConnectionListener, ClientEventListener.OnCmdErrorListener, C
     protected void onActivityResult(int requestCode, int resultCode, Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
 
-        if(resultCode == RESULT_OK) {
-            channel = Utils.getChannel(data);
-            channel.audiocodec = Utils.getAudioCodec(data);
-            exchangeChannel(false);
+        if (resultCode == RESULT_OK && data != null) {
+            Channel returnedChannel = Utils.getChannel(data);
+            if (returnedChannel != null) {
+                channel = returnedChannel;
+            }
+            if (channel != null) {
+                dk.bearware.AudioCodec returnedCodec = Utils.getAudioCodec(data);
+                if (returnedCodec != null) {
+                    channel.audiocodec = returnedCodec;
+                }
+                exchangeChannel(false);
+            }
         }
     }
 
@@ -321,9 +329,9 @@ implements TeamTalkConnectionListener, ClientEventListener.OnCmdErrorListener, C
         
         OnClickListener listener = v -> {
             if (v.getId() == R.id.setup_audcodec_btn) {
+                exchangeChannel(true);
                 Intent edit = new Intent(ChannelPropActivity.this, AudioCodecActivity.class);
                 edit = Utils.putAudioCodec(edit, channel.audiocodec);
-                exchangeChannel(true);
                 edit = Utils.putChannel(edit, channel);
                 startActivityForResult(edit, REQUEST_AUDIOCODEC);
             }
@@ -349,7 +357,10 @@ implements TeamTalkConnectionListener, ClientEventListener.OnCmdErrorListener, C
 
     @Override
     public void onCmdSuccess(int cmdId) {
-        setResult(RESULT_OK);
-        finish();
+        if (updateCmdId != 0 && cmdId == updateCmdId) {
+            updateCmdId = 0;
+            setResult(RESULT_OK);
+            finish();
+        }
     }
 }
