@@ -294,8 +294,7 @@ public class ServerListActivity extends AppCompatActivity
         executorService = Executors.newFixedThreadPool(2);
         pingExecutor = Executors.newFixedThreadPool(4);
 
-        // Check for app updates from GitHub Releases
-        AppUpdateManager.checkUpdate(this, false);
+        // Skip automatic network update check on startup for faster launch (manual check stays in menu)
 
         // Show welcome screen on first launch
         SharedPreferences appPrefs = PreferenceManager.getDefaultSharedPreferences(this);

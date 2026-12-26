@@ -394,18 +394,7 @@ public class MainActivity extends AppCompatActivity implements TeamTalkConnectio
         }
         setupButtons();
         setupDockedPanels();
-        if (Build.VERSION.SDK_INT >= 26) {
-            final MediaPlayer mMediaPlayer = MediaPlayer.create(this.ctx, R.raw.silence);
-            if (mMediaPlayer != null) {
-                mMediaPlayer.setOnCompletionListener(new MediaPlayer.OnCompletionListener() { 
-                    @Override
-                    public final void onCompletion(MediaPlayer mediaPlayer) {
-                        mMediaPlayer.release();
-                    }
-                });
-                mMediaPlayer.start();
-            }
-        }
+        // Skip creating silent MediaPlayer on startup for faster connection screen opening
 
         View netStatsContainer = findViewById(R.id.network_stats_container);
         if (netStatsContainer != null) {
@@ -2568,9 +2557,13 @@ public class MainActivity extends AppCompatActivity implements TeamTalkConnectio
 
         public void reloadDialogs() {
             if (getActivity() == null || mainActivity == null || adapter == null) return;
+            // Skip unnecessary SQLite queries when user is not viewing the Private Chats tab
+            if (mainActivity.mViewPager != null && mainActivity.mViewPager.getCurrentItem() != 4) {
+                return;
+            }
             if (!this.reloadPending) {
                 this.reloadPending = true;
-                mainActivity.handler.postDelayed(this.reloadRunnable, 50L);
+                mainActivity.handler.postDelayed(this.reloadRunnable, 250L);
             }
         }
 
@@ -3052,6 +3045,11 @@ public class MainActivity extends AppCompatActivity implements TeamTalkConnectio
                 }
                 return;
             }
+            this.cachedMoveTalking = false;
+            try {
+                this.cachedMoveTalking = androidx.preference.PreferenceManager.getDefaultSharedPreferences(MainActivity.this)
+                        .getBoolean("movetalk_checkbox", false);
+            } catch (Exception ignored) {}
             SavedFocusInfo savedFocus = MainActivity.this.captureAccessibilityFocus();
             if (MainActivity.this.accessibilityAssistant != null) {
                 MainActivity.this.accessibilityAssistant.lockEvents();
@@ -3167,13 +3165,10 @@ public class MainActivity extends AppCompatActivity implements TeamTalkConnectio
             }
         }
 
+        private boolean cachedMoveTalking = false;
+
         public int lambda$doNotifyDataSetChanged$2(Map nameCache, User u1, User u2) {
-            boolean moveTalking = false;
-            try {
-                moveTalking = androidx.preference.PreferenceManager.getDefaultSharedPreferences(MainActivity.this)
-                        .getBoolean("movetalk_checkbox", false);
-            } catch (Exception ignored) {}
-            if (moveTalking) {
+            if (this.cachedMoveTalking) {
                 boolean u1Talking = (u1.uUserState & 1) != 0;
                 if (u1.nUserID == this.cachedMyUserId && MainActivity.this.getService() != null) {
                     u1Talking |= MainActivity.this.getService().isVoiceTransmitting();
@@ -3204,7 +3199,7 @@ public class MainActivity extends AppCompatActivity implements TeamTalkConnectio
         public void notifyDataSetChanged() {
             if (!this.pendingUpdate) {
                 this.pendingUpdate = true;
-                MainActivity.this.handler.postDelayed(this.updateRunnable, 40L);
+                MainActivity.this.handler.postDelayed(this.updateRunnable, 100L);
             }
         }
 
@@ -3500,41 +3495,12 @@ public class MainActivity extends AppCompatActivity implements TeamTalkConnectio
                 holder.status.setContentDescription(combinedStatus);
                 holder.usericon.setImageResource(icon_resource);
                 holder.usericon.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
-
-                if (talking) {
-                    if (holder.usericon.getAnimation() == null) {
-                        android.view.animation.ScaleAnimation pulse = new android.view.animation.ScaleAnimation(
-                                1.0f, 1.15f, 1.0f, 1.15f,
-                                android.view.animation.Animation.RELATIVE_TO_SELF, 0.5f,
-                                android.view.animation.Animation.RELATIVE_TO_SELF, 0.5f);
-                        pulse.setDuration(350);
-                        pulse.setRepeatMode(android.view.animation.Animation.REVERSE);
-                        pulse.setRepeatCount(android.view.animation.Animation.INFINITE);
-                        pulse.setInterpolator(new android.view.animation.AccelerateDecelerateInterpolator());
-                        holder.usericon.startAnimation(pulse);
-                    }
-                } else {
-                    if (holder.usericon.getAnimation() != null) {
-                        holder.usericon.clearAnimation();
-                        holder.usericon.setScaleX(1.0f);
-                        holder.usericon.setScaleY(1.0f);
-                    }
+                if (holder.usericon.getAnimation() != null) {
+                    holder.usericon.clearAnimation();
                 }
-
-                if (!this.knownUserIds.contains(Integer.valueOf(user.nUserID))) {
-                    this.knownUserIds.add(Integer.valueOf(user.nUserID));
-                    convertView.setAlpha(0f);
-                    convertView.setTranslationY(30f);
-                    convertView.animate()
-                            .alpha(1f)
-                            .translationY(0f)
-                            .setDuration(280)
-                            .setInterpolator(new android.view.animation.DecelerateInterpolator())
-                            .start();
-                } else {
-                    convertView.setAlpha(1f);
-                    convertView.setTranslationY(0f);
-                }
+                this.knownUserIds.add(Integer.valueOf(user.nUserID));
+                convertView.setAlpha(1f);
+                convertView.setTranslationY(0f);
 
                 holder.sndmsg.setOnClickListener(v -> {
                     Intent intent = new Intent(MainActivity.this, (Class<?>) TextMessageActivity.class);

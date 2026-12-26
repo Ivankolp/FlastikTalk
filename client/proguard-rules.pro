@@ -117,7 +117,11 @@
   <fields>;
 }
 
-## Rules for NewPipeExtractor
--keep class org.mozilla.javascript.** { *; }
--keep class org.mozilla.classfile.ClassFileWriter
--dontwarn org.mozilla.javascript.tools.**
+## Rules for R8 optimization in Flastik Talk
+-keep class org.nekit.ttproplus.gui.PreferencesActivity$* { *; }
+-keep class org.nekit.ttproplus.gui.*Preference { *; }
+-keep class org.nekit.ttproplus.gui.*Activity { *; }
+-keep class org.nekit.ttproplus.backend.* { *; }
+-keep class org.nekit.ttproplus.data.** { *; }
+-keep class dk.bearware.** { *; }
+-dontwarn **

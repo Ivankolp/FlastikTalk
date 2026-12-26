@@ -15,9 +15,9 @@ android {
         applicationId = 'com.flastik.talk'
         minSdk = 21
         targetSdk = 36
-        versionCode = 455
+        versionCode = 456
         // Single source of truth: the value is also injected into TeamTalk client name.
-        versionName = '5.29.9'
+        versionName = '5.30.0'
 
         testInstrumentationRunner = 'androidx.test.runner.AndroidJUnitRunner'
     }
@@ -44,7 +44,7 @@ android {
             signingConfig = signingConfigs.release
         }
         release {
-            minifyEnabled = false
+            minifyEnabled = true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
             signingConfig = signingConfigs.release
         }

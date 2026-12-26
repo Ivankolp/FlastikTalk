@@ -5,11 +5,11 @@
         <org.nekit.ttproplus.gui.MaterialPreference
             android:key="pref_about_client_version"
             android:title="@string/about_client_version_title"
-            android:summary="5.29.9 (455)" />
+            android:summary="5.30.0 (456)" />
         <org.nekit.ttproplus.gui.MaterialPreference
             android:key="pref_about_dll_version"
             android:title="@string/about_dll_version_title"
-            android:summary="5.29.9" />
+            android:summary="5.30.0" />
         <org.nekit.ttproplus.gui.MaterialPreference
             android:title="@string/pref_source_code_title"
             android:summary="https://github.com/Ivankolp/FlastikTalk">
