@@ -265,10 +265,6 @@ public class ServerListActivity extends AppCompatActivity
             mActionMode.finish();
             return;
         }
-        if (bottomNavigation != null && bottomNavigation.getSelectedItemId() != R.id.nav_tab_servers) {
-            bottomNavigation.setSelectedItemId(R.id.nav_tab_servers);
-            return;
-        }
         super.onBackPressed();
     }
 
