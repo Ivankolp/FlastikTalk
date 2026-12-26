@@ -458,11 +458,6 @@ public class MainActivity extends AppCompatActivity implements TeamTalkConnectio
 
         MenuItem editItem = menu.findItem(R.id.action_edit);
         if (editItem != null) editItem.setEnabled(isEditable).setVisible(isEditable);
-        MenuItem joinByIdItem = menu.findItem(R.id.action_join_channel_by_id);
-        if (joinByIdItem != null) {
-            boolean isConn = getClient() != null && (getClient().getFlags() & ClientFlag.CLIENT_CONNECTED) != 0;
-            joinByIdItem.setEnabled(isConn).setVisible(isConn);
-        }
         MenuItem uploadItem = menu.findItem(R.id.action_upload);
         if (uploadItem != null) uploadItem.setEnabled(uploadRight).setVisible(uploadRight);
         MenuItem bcastItem = menu.findItem(R.id.action_broadcast);
@@ -481,10 +476,6 @@ public class MainActivity extends AppCompatActivity implements TeamTalkConnectio
         if (streamItem != null) {
             streamItem.setEnabled(isMyChannel || isStreaming).setVisible(isMyChannel || isStreaming);
             streamItem.setTitle(isStreaming ? R.string.action_stop : R.string.action_stream);
-        }
-        MenuItem statusNickItem = menu.findItem(R.id.action_statusnick);
-        if (statusNickItem != null) {
-            statusNickItem.setEnabled(isLeaveable).setVisible(isLeaveable);
         }
         MenuItem userAccItem = menu.findItem(R.id.action_user_accounts);
         if (userAccItem != null) userAccItem.setEnabled(hasUserAccounts).setVisible(hasUserAccounts && isLeaveable);
@@ -559,10 +550,6 @@ public class MainActivity extends AppCompatActivity implements TeamTalkConnectio
             return true;
         } else if (itemId == R.id.action_screenshare_audio) {
             showScreenShareAudioModeDialog();
-            return true;
-        }
-        if (itemId == R.id.action_statusnick) {
-            showChangeNicknameStatusDialog();
             return true;
         }
         if (itemId == R.id.action_pause) {
@@ -669,10 +656,6 @@ public class MainActivity extends AppCompatActivity implements TeamTalkConnectio
                 editChannelProperties(this.curchannel);
                 return true;
             }
-            return true;
-        }
-        if (itemId == R.id.action_join_channel_by_id) {
-            showJoinChannelByIdDialog();
             return true;
         }
         if (itemId == R.id.action_newchannel) {
@@ -3868,8 +3851,6 @@ public class MainActivity extends AppCompatActivity implements TeamTalkConnectio
             alert.show();
         } else if (itemId == R.id.action_edit) {
             editChannelProperties(this.selectedChannel);
-        } else if (itemId == R.id.action_join_channel_by_id) {
-            showJoinChannelByIdDialog();
         } else if (itemId == R.id.action_edituser) {
             startActivityForResult(new Intent(this, (Class<?>) UserPropActivity.class).putExtra("userid", this.selectedUser.nUserID), 3);
         } else if (itemId == R.id.action_message) {

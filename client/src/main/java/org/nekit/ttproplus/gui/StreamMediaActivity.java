@@ -111,13 +111,6 @@ public class StreamMediaActivity extends AppCompatActivity implements TeamTalkCo
     private Spinner spinnerRadioStations;
     private Button btnPasteUrl;
     private Button btnAddStation;
-    private Button btnYtSearch;
-    private Button btnYtPrev;
-    private Button btnYtNext;
-    private LinearLayout containerYtResults;
-    private TextView txtYtResult;
-    private final List<org.nekit.ttproplus.utils.YouTubeExtractorHelper.SearchResult> ytResults = new ArrayList<>();
-    private int ytResultIndex = -1;
     private Button btnSelectFile;
     private Button btnStream;
     private Button btnPlayPause;
@@ -179,20 +172,6 @@ public class StreamMediaActivity extends AppCompatActivity implements TeamTalkCo
         this.spinnerRadioStations = findViewById(R.id.spinner_radio_stations);
         this.btnPasteUrl = findViewById(R.id.btn_paste_url);
         this.btnAddStation = findViewById(R.id.btn_add_station);
-        this.btnYtSearch = findViewById(R.id.btn_yt_search);
-        this.btnYtPrev = findViewById(R.id.btn_yt_prev);
-        this.btnYtNext = findViewById(R.id.btn_yt_next);
-        this.containerYtResults = findViewById(R.id.container_yt_results);
-        this.txtYtResult = findViewById(R.id.txt_yt_result);
-        if (this.btnYtSearch != null) {
-            this.btnYtSearch.setOnClickListener(v -> performYouTubeSearch(this.webStreamUrlTxt.getText().toString().trim()));
-        }
-        if (this.btnYtPrev != null) {
-            this.btnYtPrev.setOnClickListener(v -> shiftYouTubeResult(-1));
-        }
-        if (this.btnYtNext != null) {
-            this.btnYtNext.setOnClickListener(v -> shiftYouTubeResult(1));
-        }
         this.btnSelectFile = findViewById(R.id.media_file_select_btn);
         this.btnStream = findViewById(R.id.btn_stream);
         this.btnPlayPause = findViewById(R.id.btn_play_pause);
@@ -463,116 +442,6 @@ public class StreamMediaActivity extends AppCompatActivity implements TeamTalkCo
         } catch (Exception ignored) {
             return false;
         }
-    }
-
-    private void performYouTubeSearch(final String query) {
-        if (query == null || query.trim().isEmpty()) {
-            Toast.makeText(this, R.string.yt_search_or_url_hint, Toast.LENGTH_SHORT).show();
-            return;
-        }
-        final String cleanQuery = query.trim();
-        if (isYouTubeUrl(cleanQuery)) {
-            resolveYouTubeAndStream(cleanQuery);
-            return;
-        }
-        if (this.btnYtSearch != null) {
-            this.btnYtSearch.setEnabled(false);
-        }
-        Toast.makeText(this, R.string.yt_searching, Toast.LENGTH_SHORT).show();
-        new Thread(() -> {
-            try {
-                final List<org.nekit.ttproplus.utils.YouTubeExtractorHelper.SearchResult> found =
-                        org.nekit.ttproplus.utils.YouTubeExtractorHelper.search(cleanQuery);
-                runOnUiThread(() -> {
-                    if (isFinishing() || isDestroyed()) return;
-                    if (this.btnYtSearch != null) this.btnYtSearch.setEnabled(true);
-                    this.ytResults.clear();
-                    if (found == null || found.isEmpty()) {
-                        this.ytResultIndex = -1;
-                        if (this.containerYtResults != null) this.containerYtResults.setVisibility(View.GONE);
-                        Toast.makeText(this, R.string.yt_no_results, Toast.LENGTH_SHORT).show();
-                        return;
-                    }
-                    this.ytResults.addAll(found);
-                    this.ytResultIndex = 0;
-                    showCurrentYouTubeResult();
-                });
-            } catch (Exception e) {
-                Log.e(TAG, "YouTube search failed", e);
-                runOnUiThread(() -> {
-                    if (isFinishing() || isDestroyed()) return;
-                    if (this.btnYtSearch != null) this.btnYtSearch.setEnabled(true);
-                    Toast.makeText(this, R.string.yt_search_error, Toast.LENGTH_LONG).show();
-                });
-            }
-        }).start();
-    }
-
-    private void shiftYouTubeResult(int delta) {
-        if (this.ytResults.isEmpty()) {
-            return;
-        }
-        int next = this.ytResultIndex + delta;
-        if (next < 0) {
-            next = this.ytResults.size() - 1;
-        } else if (next >= this.ytResults.size()) {
-            next = 0;
-        }
-        this.ytResultIndex = next;
-        showCurrentYouTubeResult();
-    }
-
-    private void showCurrentYouTubeResult() {
-        if (this.ytResults.isEmpty() || this.ytResultIndex < 0 || this.ytResultIndex >= this.ytResults.size()) {
-            if (this.containerYtResults != null) this.containerYtResults.setVisibility(View.GONE);
-            return;
-        }
-        org.nekit.ttproplus.utils.YouTubeExtractorHelper.SearchResult r = this.ytResults.get(this.ytResultIndex);
-        String dur = org.nekit.ttproplus.utils.YouTubeExtractorHelper.formatDuration(r.durationSec);
-        StringBuilder sb = new StringBuilder();
-        sb.append(this.ytResultIndex + 1).append("/").append(this.ytResults.size()).append(": ").append(r.title);
-        if (!r.uploader.isEmpty()) {
-            sb.append(" — ").append(r.uploader);
-        }
-        sb.append(" (").append(dur).append(")");
-        String text = sb.toString();
-        if (this.containerYtResults != null) this.containerYtResults.setVisibility(View.VISIBLE);
-        if (this.txtYtResult != null) {
-            this.txtYtResult.setText(text);
-            this.txtYtResult.announceForAccessibility(text);
-        }
-        if (this.webStreamUrlTxt != null) {
-            this.webStreamUrlTxt.setText(r.url);
-        }
-        boolean hasMultiple = this.ytResults.size() > 1;
-        if (this.btnYtPrev != null) this.btnYtPrev.setEnabled(hasMultiple);
-        if (this.btnYtNext != null) this.btnYtNext.setEnabled(hasMultiple);
-    }
-
-    private void resolveYouTubeAndStream(final String sourceUrl) {
-        if (this.btnStream != null) this.btnStream.setEnabled(false);
-        Toast.makeText(this, R.string.yt_resolving, Toast.LENGTH_SHORT).show();
-        new Thread(() -> {
-            try {
-                final org.nekit.ttproplus.utils.YouTubeExtractorHelper.ResolvedAudio audio =
-                        org.nekit.ttproplus.utils.YouTubeExtractorHelper.resolveAudioStream(sourceUrl);
-                runOnUiThread(() -> {
-                    if (isFinishing() || isDestroyed()) return;
-                    if (this.txtMediaInfo != null && !audio.title.isEmpty()) {
-                        this.txtMediaInfo.setText(audio.title + (audio.uploader.isEmpty() ? "" : " — " + audio.uploader));
-                        this.txtMediaInfo.setVisibility(View.VISIBLE);
-                    }
-                    startResolvedStream(sourceUrl, audio.streamUrl);
-                });
-            } catch (Exception e) {
-                Log.e(TAG, "YouTube stream resolution failed", e);
-                runOnUiThread(() -> {
-                    if (isFinishing() || isDestroyed()) return;
-                    if (this.btnStream != null) this.btnStream.setEnabled(true);
-                    Toast.makeText(this, R.string.err_stream_resolve_failed, Toast.LENGTH_LONG).show();
-                });
-            }
-        }).start();
     }
 
     private void startResolvedStream(String sourceUrl, String resolvedUrl) {
@@ -930,14 +799,6 @@ public class StreamMediaActivity extends AppCompatActivity implements TeamTalkCo
         }
 
         final boolean isWeb = isNetworkStream(path);
-        if (this.rbModeRadio != null && this.rbModeRadio.isChecked() && !isWeb) {
-            performYouTubeSearch(path);
-            return;
-        }
-        if (isYouTubeUrl(path)) {
-            resolveYouTubeAndStream(path);
-            return;
-        }
         if (!isWeb && this.mMediaFileInfo == null) {
             loadMediaFileInfo(path);
         }
