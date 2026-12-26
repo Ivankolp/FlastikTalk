@@ -1222,8 +1222,7 @@ public class TeamTalkService extends Service implements BluetoothHeadsetHelper.H
         this.recordingAccumulatedDurationMs = 0;
         this.recordingSessionSegments.clear();
         this.masterRecordingFile = null;
-        SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(getApplicationContext());
-        this.isContinuousSessionActive = "continuous".equals(prefs.getString(Preferences.PREF_RECORDING_SESSION_MODE, "stop"));
+        this.isContinuousSessionActive = true;
         this.lastVoiceActivityTime = SystemClock.elapsedRealtime();
         this.isRecordingPausedDueToSilence = false;
         startRecordingFileInternal(true);
@@ -1239,8 +1238,7 @@ public class TeamTalkService extends Service implements BluetoothHeadsetHelper.H
         this.recordingAccumulatedDurationMs = 0;
         this.recordingSessionSegments.clear();
         this.masterRecordingFile = null;
-        SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(getApplicationContext());
-        this.isContinuousSessionActive = "continuous".equals(prefs.getString(Preferences.PREF_RECORDING_SESSION_MODE, "stop"));
+        this.isContinuousSessionActive = true;
         this.lastVoiceActivityTime = SystemClock.elapsedRealtime();
         this.isRecordingPausedDueToSilence = false;
         startRecordingFileInternal(true);
@@ -1625,15 +1623,22 @@ public class TeamTalkService extends Service implements BluetoothHeadsetHelper.H
         checkAudioDucking();
         setupAudioPreprocessor();
         SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(getApplicationContext());
-        String sessionMode = prefs.getString(Preferences.PREF_RECORDING_SESSION_MODE, "stop");
-        boolean isAutoContinue = "continuous".equals(sessionMode);
 
         if (chan != null) {
-            if (this.isContinuousSessionActive && this.isManualRecordingActive && isAutoContinue) {
-                this.isRecordingPausedDueToSilence = false;
-                startRecordingFileInternal(false);
-                showRecordingToast(getString(R.string.recording_session_resumed, chan.szName));
-            } else if (prefs.getBoolean(Preferences.PREF_RECORDING_AUTO, false)) {
+            // Recording always continues in the same session across channel switches; if paused, stay paused and never start a new recording
+            if (this.isManualRecordingActive) {
+                this.isContinuousSessionActive = true;
+                if (!this.isManualRecordingPaused) {
+                    this.isRecordingPausedDueToSilence = false;
+                    startRecordingFileInternal(false);
+                    showRecordingToast(getString(R.string.recording_session_resumed, chan.szName));
+                }
+                return;
+            }
+            if (prefs.getBoolean(Preferences.PREF_RECORDING_AUTO, false)) {
+                if (this.isRecordingPausedDueToSilence || this.isManualRecordingPaused) {
+                    return;
+                }
                 boolean someoneTalking = false;
                 if (this.users != null) {
                     for (User u : this.users.values()) {
@@ -1649,17 +1654,14 @@ public class TeamTalkService extends Service implements BluetoothHeadsetHelper.H
                 } else {
                     this.pendingAutoRecord = true;
                 }
-            } else if (this.mychannel == null || this.mychannel.nChannelID != chan.nChannelID) {
-                this.isManualRecordingActive = false;
-                this.isContinuousSessionActive = false;
-                this.pendingAutoRecord = false;
             }
             return;
         }
 
         this.pendingAutoRecord = false;
-        if (this.isContinuousSessionActive && this.isManualRecordingActive && isAutoContinue) {
-            if (this.isRecording) {
+        if (this.isManualRecordingActive) {
+            this.isContinuousSessionActive = true;
+            if (this.isRecording && this.ttclient != null) {
                 this.ttclient.stopRecordingMuxedAudioFile();
                 this.isRecording = false;
             }
@@ -1830,7 +1832,7 @@ public class TeamTalkService extends Service implements BluetoothHeadsetHelper.H
 
         int screenAudioMode = ScreenShareAudioHelper.getAudioMode(prefs);
         this.experimentalAudioCapture.setScreenShareAudioMode(screenAudioMode);
-        boolean micEnhance = prefs.getBoolean(Preferences.PREF_SOUNDSYSTEM_MIC_ENHANCEMENTS, false);
+        boolean micEnhance = false;
         this.experimentalAudioCapture.setMicEnhancementEnabled(micEnhance);
 
         ExperimentalAudioCapture.Config config = new ExperimentalAudioCapture.Config(
@@ -2582,7 +2584,7 @@ public class TeamTalkService extends Service implements BluetoothHeadsetHelper.H
         boolean nsEnabled = prefs.getBoolean(Preferences.PREF_EQ_MIC_NS, false);
         boolean aecEnabled = prefs.getBoolean(Preferences.PREF_EQ_MIC_AEC, false);
         boolean agcEnabled = prefs.getBoolean(Preferences.PREF_EQ_MIC_AGC, false);
-        boolean vpEnabled = prefs.getBoolean(Preferences.PREF_SOUNDSYSTEM_VOICEPROCESSING, false);
+        boolean vpEnabled = false;
         boolean speakerphone = prefs.getBoolean(Preferences.PREF_SOUNDSYSTEM_SPEAKERPHONE, false);
         boolean hwEffects = prefs.getBoolean(Preferences.PREF_EQ_MIC_HW_EFFECTS, false);
 

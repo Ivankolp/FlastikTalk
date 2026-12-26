@@ -384,7 +384,7 @@ public final class ExperimentalAudioCapture {
     private void syncMicEnhancementFromPreferences() {
         try {
             SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(this.context);
-            boolean micEnhance = prefs.getBoolean("mic_enhancements_checkbox", false);
+            boolean micEnhance = false;
             setMicEnhancementEnabled(micEnhance);
         } catch (Throwable ignored) {
         }
