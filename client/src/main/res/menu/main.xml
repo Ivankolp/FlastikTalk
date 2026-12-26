@@ -77,9 +77,6 @@
             <item
                 android:id="@+id/action_stop_recording"
                 android:title="@string/action_stop_recording"/>
-            <item
-                android:id="@+id/action_recordings"
-                android:title="@string/action_recordings"/>
         </menu>
     </item>
 

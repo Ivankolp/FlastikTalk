@@ -502,9 +502,6 @@ public class MainActivity extends AppCompatActivity implements TeamTalkConnectio
             stopRecItem.setEnabled(isLeaveable && isRecordingSession);
             stopRecItem.setVisible(isLeaveable && isRecordingSession);
         }
-        MenuItem recItem = menu.findItem(R.id.action_recordings);
-        if (recItem != null) recItem.setEnabled(true).setVisible(true);
-
         MenuItem voiceChangerItem = menu.findItem(R.id.action_voice_changer);
         if (voiceChangerItem != null) {
             voiceChangerItem.setEnabled(true).setVisible(true);
@@ -725,11 +722,6 @@ public class MainActivity extends AppCompatActivity implements TeamTalkConnectio
                 return true;
             }
             invalidateOptionsMenu();
-            return true;
-        }
-        if (itemId == R.id.action_recordings) {
-            Intent intentRec = new Intent(this, (Class<?>) RecordingsActivity.class);
-            startActivity(intentRec);
             return true;
         }
         if (itemId == R.id.action_online_users) {
@@ -3210,7 +3202,7 @@ public class MainActivity extends AppCompatActivity implements TeamTalkConnectio
             if (MainActivity.this.curchannel.nParentID > 0) {
                 return true;
             }
-            return MainActivity.this.prefs != null && ((Boolean) MainActivity.this.prefs.get(Preferences.PREF_DISPLAY_SHOW_ROOT_SERVER_BACK_BTN, false)).booleanValue();
+            return false;
         }
 
         @Override
