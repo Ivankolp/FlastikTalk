@@ -15,5 +15,10 @@
             android:summary="https://github.com/Ivankolp/FlastikTalk">
             <intent android:action="android.intent.action.VIEW" android:data="https://github.com/Ivankolp/FlastikTalk" />
         </org.nekit.ttproplus.gui.MaterialPreference>
+        <org.nekit.ttproplus.gui.MaterialPreference
+            android:title="Telegram"
+            android:summary="@flastik_blog">
+            <intent android:action="android.intent.action.VIEW" android:data="https://t.me/flastik_blog" />
+        </org.nekit.ttproplus.gui.MaterialPreference>
     </PreferenceCategory>
 </PreferenceScreen>

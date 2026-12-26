@@ -13,6 +13,7 @@ cd client
 
 Требования: JDK 17+, Android SDK 36 (Build-Tools 36.1.0).
 
-## Репозиторий
+## Ссылки
 
-[github.com/Ivankolp/FlastikTalk](https://github.com/Ivankolp/FlastikTalk)
+- Репозиторий: [github.com/Ivankolp/FlastikTalk](https://github.com/Ivankolp/FlastikTalk)
+- Telegram-канал: [@flastik_blog](https://t.me/flastik_blog)
