@@ -70,5 +70,5 @@ public class ServerEntry {
     public String stats_motd = "", stats_country = "";
     public String joincode = "";
     /** Optional HTTP(S) endpoint which resolves YouTube URLs through yt-dlp. */
-    public String streamResolverUrl = "http://2.26.96.45:8080/resolve";
+    public String streamResolverUrl = "";
 }

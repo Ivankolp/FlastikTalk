@@ -66,7 +66,7 @@ public class StreamMediaActivity extends AppCompatActivity implements TeamTalkCo
     private static final String PREF_LAST_STREAM_MODE = "last_stream_mode";
     private static final String PREF_CUSTOM_STATIONS = "pref_custom_radio_stations_json";
     private static final String PREF_STREAM_RESOLVER_URL = "pref_stream_resolver_url";
-    private static final String DEFAULT_STREAM_RESOLVER_URL = "http://2.26.96.45:8080/resolve";
+    private static final String DEFAULT_STREAM_RESOLVER_URL = "";
 
     public static class RadioStation {
         public String name;
@@ -185,7 +185,9 @@ public class StreamMediaActivity extends AppCompatActivity implements TeamTalkCo
         SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(getBaseContext());
         this.file_path.setText(prefs.getString(PREF_LAST_MEDIA_FILE, ""));
         this.webStreamUrlTxt.setText(prefs.getString(PREF_LAST_STREAM_URL, DEFAULT_PRESETS[0].url));
-        this.streamResolverUrlTxt.setText(prefs.getString(Preferences.PREF_STREAM_RESOLVER_URL, DEFAULT_STREAM_RESOLVER_URL));
+        if (this.streamResolverUrlTxt != null) {
+            this.streamResolverUrlTxt.setVisibility(View.GONE);
+        }
 
         String savedMode = prefs.getString(PREF_LAST_STREAM_MODE, "radio");
         if ("file".equals(savedMode)) {
@@ -443,6 +445,11 @@ public class StreamMediaActivity extends AppCompatActivity implements TeamTalkCo
     }
 
     private void resolveYouTubeAndStream(final String sourceUrl) {
+        Toast.makeText(this, "YouTube yt-dlp API отключён", Toast.LENGTH_LONG).show();
+        return;
+    }
+
+    private void unusedResolveStub(final String sourceUrl) {
         final TeamTalkService service = getService();
         if (service == null) {
             Toast.makeText(this, R.string.err_stream_resolver_not_configured, Toast.LENGTH_LONG).show();
@@ -534,11 +541,9 @@ public class StreamMediaActivity extends AppCompatActivity implements TeamTalkCo
         super.onPause();
         String filePath = this.file_path.getText().toString();
         String webUrl = this.webStreamUrlTxt.getText().toString();
-        String resolverUrl = this.streamResolverUrlTxt.getText().toString();
         PreferenceManager.getDefaultSharedPreferences(getBaseContext()).edit()
                 .putString(PREF_LAST_MEDIA_FILE, filePath)
                 .putString(PREF_LAST_STREAM_URL, webUrl)
-                .putString(PREF_STREAM_RESOLVER_URL, resolverUrl)
                 .apply();
     }
 

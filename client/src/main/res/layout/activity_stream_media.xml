@@ -144,6 +144,7 @@
                 android:hint="@string/stream_resolver_url_hint"
                 android:inputType="textUri"
                 android:padding="10dp"
+                android:visibility="gone"
                 android:singleLine="true" />
         </LinearLayout>
 

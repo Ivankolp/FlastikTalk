@@ -424,8 +424,6 @@ public class PreferencesActivity extends PreferenceActivity implements TeamTalkC
             if (recordingBitrate != null) {
                 PreferencesActivity.bindPreferenceSummaryToValue(recordingBitrate);
             }
-            PreferencesActivity.bindPreferenceSummaryToValue(findPreference(Preferences.PREF_STREAM_RESOLVER_URL));
-
             Preference fileMgrPref = findPreference(Preferences.PREF_GENERAL_DEFAULT_FILE_MANAGER);
             if (fileMgrPref != null) {
                 PreferencesActivity.bindPreferenceSummaryToValue(fileMgrPref);
