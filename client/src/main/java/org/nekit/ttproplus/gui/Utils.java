@@ -364,33 +364,33 @@ public class Utils {
             }
 
             int result = Utils.transmitUsersToggled(updchan, oldValue, newValue, StreamType.STREAMTYPE_CHANNELMSG);
-            if (result < 0 && prefs.getBoolean("transmit_channel_msg_checkbox", false))
+            if (result < 0 && prefs.getBoolean("transmit_channel_msg_checkbox", true))
                 return Optional.of(name + " " + context.getResources().getString(R.string.text_tts_channel_msg_transmit_off));
-            else if (result > 0 && prefs.getBoolean("transmit_channel_msg_checkbox", false))
+            else if (result > 0 && prefs.getBoolean("transmit_channel_msg_checkbox", true))
                 return Optional.of(name + " " + context.getResources().getString(R.string.text_tts_channel_msg_transmit_on));
 
             result = Utils.transmitUsersToggled(updchan, oldValue, newValue, StreamType.STREAMTYPE_VOICE);
-            if (result < 0 && prefs.getBoolean("transmit_voice_checkbox", false))
+            if (result < 0 && prefs.getBoolean("transmit_voice_checkbox", true))
                 return Optional.of(name + " " + context.getResources().getString(R.string.text_tts_voice_transmit_off));
-            else if (result > 0 && prefs.getBoolean("transmit_voice_checkbox", false))
+            else if (result > 0 && prefs.getBoolean("transmit_voice_checkbox", true))
                 return Optional.of(name + " " + context.getResources().getString(R.string.text_tts_voice_transmit_on));
 
             result = Utils.transmitUsersToggled(updchan, oldValue, newValue, StreamType.STREAMTYPE_VIDEOCAPTURE);
-            if (result < 0 && prefs.getBoolean("transmit_vid_checkbox", false))
+            if (result < 0 && prefs.getBoolean("transmit_vid_checkbox", true))
                 return Optional.of(name + " " + context.getResources().getString(R.string.text_tts_vid_transmit_off));
-            else if (result > 0 && prefs.getBoolean("transmit_vid_checkbox", false))
+            else if (result > 0 && prefs.getBoolean("transmit_vid_checkbox", true))
                 return Optional.of(name + " " + context.getResources().getString(R.string.text_tts_vid_transmit_on));
 
             result = Utils.transmitUsersToggled(updchan, oldValue, newValue, StreamType.STREAMTYPE_DESKTOP);
-            if (result < 0 && prefs.getBoolean("transmit_desk_checkbox", false))
+            if (result < 0 && prefs.getBoolean("transmit_desk_checkbox", true))
                 return Optional.of(name + " " + context.getResources().getString(R.string.text_tts_desk_transmit_off));
-            else if (result > 0 && prefs.getBoolean("transmit_desk_checkbox", false))
+            else if (result > 0 && prefs.getBoolean("transmit_desk_checkbox", true))
                 return Optional.of(name + " " + context.getResources().getString(R.string.text_tts_desk_transmit_on));
 
             result = Utils.transmitUsersToggled(updchan, oldValue, newValue, StreamType.STREAMTYPE_MEDIAFILE);
-            if (result < 0 && prefs.getBoolean("transmit_media_checkbox", false))
+            if (result < 0 && prefs.getBoolean("transmit_media_checkbox", true))
                 return Optional.of(name + " " + context.getResources().getString(R.string.text_tts_media_transmit_off));
-            else if (result > 0 && prefs.getBoolean("transmit_media_checkbox", false))
+            else if (result > 0 && prefs.getBoolean("transmit_media_checkbox", true))
                 return Optional.of(name + " " + context.getResources().getString(R.string.text_tts_media_transmit_on));
         }
         return Optional.empty();
@@ -408,31 +408,31 @@ public class Utils {
         SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(context);
         switch (subscription) {
             case Subscription.SUBSCRIBE_USER_MSG :
-                return prefs.getBoolean("subscription_user_msg_checkbox", false);
+                return prefs.getBoolean("subscription_user_msg_checkbox", true);
             case Subscription.SUBSCRIBE_CHANNEL_MSG :
-                return  prefs.getBoolean("subscription_channel_msg_checkbox", false);
+                return  prefs.getBoolean("subscription_channel_msg_checkbox", true);
             case Subscription.SUBSCRIBE_BROADCAST_MSG :
-                return  prefs.getBoolean("subscription_broadcast_msg_checkbox", false);
+                return  prefs.getBoolean("subscription_broadcast_msg_checkbox", true);
             case Subscription.SUBSCRIBE_VOICE :
-                return  prefs.getBoolean("subscription_voice_checkbox", false);
+                return  prefs.getBoolean("subscription_voice_checkbox", true);
             case Subscription.SUBSCRIBE_VIDEOCAPTURE :
-                return prefs.getBoolean("subscription_vid_checkbox", false);
+                return prefs.getBoolean("subscription_vid_checkbox", true);
             case Subscription.SUBSCRIBE_DESKTOP :
-                return prefs.getBoolean("subscription_desk_checkbox", false);
+                return prefs.getBoolean("subscription_desk_checkbox", true);
             case Subscription.SUBSCRIBE_MEDIAFILE :
-                return prefs.getBoolean("subscription_media_checkbox", false);
+                return prefs.getBoolean("subscription_media_checkbox", true);
             case Subscription.SUBSCRIBE_INTERCEPT_USER_MSG :
-                return prefs.getBoolean("subscription_intercept_user_msg_checkbox", false);
+                return prefs.getBoolean("subscription_intercept_user_msg_checkbox", true);
             case Subscription.SUBSCRIBE_INTERCEPT_CHANNEL_MSG :
-                return prefs.getBoolean("subscription_intercept_channel_msg_checkbox", false);
+                return prefs.getBoolean("subscription_intercept_channel_msg_checkbox", true);
             case Subscription.SUBSCRIBE_INTERCEPT_VOICE :
-                return  prefs.getBoolean("subscription_intercept_voice_checkbox", false);
+                return  prefs.getBoolean("subscription_intercept_voice_checkbox", true);
             case Subscription.SUBSCRIBE_INTERCEPT_VIDEOCAPTURE :
-                return  prefs.getBoolean("subscription_intercept_vid_checkbox", false);
+                return  prefs.getBoolean("subscription_intercept_vid_checkbox", true);
             case Subscription.SUBSCRIBE_INTERCEPT_DESKTOP :
-                return  prefs.getBoolean("subscription_intercept_desk_checkbox", false);
+                return  prefs.getBoolean("subscription_intercept_desk_checkbox", true);
             case Subscription.SUBSCRIBE_INTERCEPT_MEDIAFILE :
-                return prefs.getBoolean("subscription_intercept_media_checkbox", false);
+                return prefs.getBoolean("subscription_intercept_media_checkbox", true);
         }
         return false;
     }

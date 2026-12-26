@@ -4697,7 +4697,7 @@ public class MainActivity extends AppCompatActivity implements TeamTalkConnectio
         if (this.sounds.get(16) != 0) {
             safePlaySound(this.sounds.get(16));
         }
-        if (this.ttsWrapper != null && ((Boolean) this.prefs.get("server_login_checkbox", false)).booleanValue()) {
+        if (this.ttsWrapper != null && ((Boolean) this.prefs.get("server_login_checkbox", true)).booleanValue()) {
             String name = Utils.getDisplayName(getBaseContext(), user);
             boolean isFemale = (user.nStatusMode & 256) != 0;
             this.ttsWrapper.speak(name + " " + getResources().getString(isFemale ? R.string.text_tts_loggedin_female : R.string.text_tts_loggedin));
@@ -4717,7 +4717,7 @@ public class MainActivity extends AppCompatActivity implements TeamTalkConnectio
         if (this.sounds.get(17) != 0) {
             safePlaySound(this.sounds.get(17));
         }
-        if (this.ttsWrapper != null && ((Boolean) this.prefs.get("server_logout_checkbox", false)).booleanValue()) {
+        if (this.ttsWrapper != null && ((Boolean) this.prefs.get("server_logout_checkbox", true)).booleanValue()) {
             String name = Utils.getDisplayName(getBaseContext(), user);
             boolean isFemale = (user.nStatusMode & 256) != 0;
             this.ttsWrapper.speak(name + " " + getResources().getString(isFemale ? R.string.text_tts_loggedout_female : R.string.text_tts_loggedout));
@@ -4766,7 +4766,7 @@ public class MainActivity extends AppCompatActivity implements TeamTalkConnectio
             this.channelsAdapter.notifyDataSetChanged();
             this.accessibilityAssistant.unlockEvents();
 
-            if (this.ttsWrapper != null && ((Boolean) this.prefs.get("pref_tts_myself_join", false)).booleanValue()) {
+            if (this.ttsWrapper != null && ((Boolean) this.prefs.get("pref_tts_myself_join", true)).booleanValue()) {
                 if (chan != null && chan.nParentID == 0) {
                     this.ttsWrapper.speak(getString(R.string.text_cmd_joinroot));
                 } else if (chan != null && chan.szName != null && !chan.szName.isEmpty()) {
@@ -4785,14 +4785,14 @@ public class MainActivity extends AppCompatActivity implements TeamTalkConnectio
             if (this.sounds.get(14) != 0) {
                 safePlaySound(this.sounds.get(14));
             }
-            if (this.ttsWrapper != null && ((Boolean) this.prefs.get("channel_join_checkbox", false)).booleanValue()) {
+            if (this.ttsWrapper != null && ((Boolean) this.prefs.get("channel_join_checkbox", true)).booleanValue()) {
                 String name = Utils.getDisplayName(getBaseContext(), user);
                 boolean isFemale = (user.nStatusMode & 256) != 0;
                 this.ttsWrapper.speak(name + " " + getResources().getString(isFemale ? R.string.text_tts_joined_chan_female : R.string.text_tts_joined_chan));
             }
             this.accessibilityAssistant.unlockEvents();
             return;
-        } else if (this.ttsWrapper != null && (((Boolean) this.prefs.get("all_channel_join_checkbox", false)).booleanValue() || ((Boolean) this.prefs.get("all_users_channel_movement_checkbox", false)).booleanValue())) {
+        } else if (this.ttsWrapper != null && (((Boolean) this.prefs.get("all_channel_join_checkbox", true)).booleanValue() || ((Boolean) this.prefs.get("all_users_channel_movement_checkbox", true)).booleanValue())) {
             String name = Utils.getDisplayName(getBaseContext(), user);
             boolean isFemale = (user.nStatusMode & 256) != 0;
             Channel targetChan = null;
@@ -4848,7 +4848,7 @@ public class MainActivity extends AppCompatActivity implements TeamTalkConnectio
                 this.accessibilityAssistant.unlockEvents();
             }
 
-            if (this.ttsWrapper != null && ((Boolean) this.prefs.get("pref_tts_myself_leave", false)).booleanValue()) {
+            if (this.ttsWrapper != null && ((Boolean) this.prefs.get("pref_tts_myself_leave", true)).booleanValue()) {
                 if (chan != null && chan.nParentID == 0) {
                     this.ttsWrapper.speak(getString(R.string.text_cmd_leftroot));
                 } else if (chan != null && chan.szName != null && !chan.szName.isEmpty()) {
@@ -4876,7 +4876,7 @@ public class MainActivity extends AppCompatActivity implements TeamTalkConnectio
             if (this.sounds.get(15) != 0) {
                 safePlaySound(this.sounds.get(15));
             }
-            if (this.ttsWrapper != null && ((Boolean) this.prefs.get("channel_leave_checkbox", false)).booleanValue()) {
+            if (this.ttsWrapper != null && ((Boolean) this.prefs.get("channel_leave_checkbox", true)).booleanValue()) {
                 String name = Utils.getDisplayName(getBaseContext(), user);
                 boolean isFemale = (user.nStatusMode & 256) != 0;
                 this.ttsWrapper.speak(name + " " + getResources().getString(isFemale ? R.string.text_tts_left_chan_female : R.string.text_tts_left_chan));
@@ -4886,7 +4886,7 @@ public class MainActivity extends AppCompatActivity implements TeamTalkConnectio
                 this.privateChatsFragment.reloadDialogs();
             }
             return;
-        } else if (this.ttsWrapper != null && (((Boolean) this.prefs.get("all_channel_leave_checkbox", false)).booleanValue() || ((Boolean) this.prefs.get("all_users_channel_movement_checkbox", false)).booleanValue())) {
+        } else if (this.ttsWrapper != null && (((Boolean) this.prefs.get("all_channel_leave_checkbox", true)).booleanValue() || ((Boolean) this.prefs.get("all_users_channel_movement_checkbox", true)).booleanValue())) {
             String name = Utils.getDisplayName(getBaseContext(), user);
             boolean isFemale = (user.nStatusMode & 256) != 0;
             Channel targetChan = null;
@@ -4945,7 +4945,7 @@ public class MainActivity extends AppCompatActivity implements TeamTalkConnectio
                 }
                 User sender = getService() != null ? getService().getUsers().get(Integer.valueOf(completemsg.nFromUserID)) : null;
                 String name = Utils.getDisplayName(getBaseContext(), sender);
-                if (this.ttsWrapper != null && ((Boolean) this.prefs.get("private_message_checkbox", false)).booleanValue()) {
+                if (this.ttsWrapper != null && ((Boolean) this.prefs.get("private_message_checkbox", true)).booleanValue()) {
                     this.ttsWrapper.speak(getString(R.string.text_tts_private_message, new Object[]{name, completemsg.szMessage}));
                 }
                 Intent action = new Intent(this, (Class<?>) TextMessageActivity.class);
@@ -4978,7 +4978,7 @@ public class MainActivity extends AppCompatActivity implements TeamTalkConnectio
                     if (this.sounds.get(4) != 0) {
                         safePlaySound(this.sounds.get(4));
                     }
-                    if (this.ttsWrapper != null && ((Boolean) this.prefs.get("channel_message_checkbox", false)).booleanValue()) {
+                    if (this.ttsWrapper != null && ((Boolean) this.prefs.get("channel_message_checkbox", true)).booleanValue()) {
                         User sender2 = getService() != null ? getService().getUsers().get(Integer.valueOf(completemsg.nFromUserID)) : null;
                         this.ttsWrapper.speak(getString(R.string.text_tts_channel_message, new Object[]{Utils.getDisplayName(getBaseContext(), sender2), completemsg.szMessage}));
                     }
@@ -4986,7 +4986,7 @@ public class MainActivity extends AppCompatActivity implements TeamTalkConnectio
                     if (this.sounds.get(20) != 0) {
                         safePlaySound(this.sounds.get(20));
                     }
-                    if (this.ttsWrapper != null && ((Boolean) this.prefs.get("channel_message_sent_checkbox", false)).booleanValue()) {
+                    if (this.ttsWrapper != null && ((Boolean) this.prefs.get("channel_message_sent_checkbox", true)).booleanValue()) {
                         this.ttsWrapper.speak(getString(R.string.text_tts_channel_message_sent, new Object[]{completemsg.szMessage}));
                     }
                 }
@@ -4999,7 +4999,7 @@ public class MainActivity extends AppCompatActivity implements TeamTalkConnectio
                 if (this.sounds.get(5) != 0) {
                     safePlaySound(this.sounds.get(5));
                 }
-                if (this.ttsWrapper != null && ((Boolean) this.prefs.get("broadcast_message_checkbox", false)).booleanValue()) {
+                if (this.ttsWrapper != null && ((Boolean) this.prefs.get("broadcast_message_checkbox", true)).booleanValue()) {
                     User sender3 = getService() != null ? getService().getUsers().get(Integer.valueOf(completemsg.nFromUserID)) : null;
                     this.ttsWrapper.speak(getString(R.string.text_tts_broadcast_message, new Object[]{Utils.getDisplayName(getBaseContext(), sender3), completemsg.szMessage}));
                 }
