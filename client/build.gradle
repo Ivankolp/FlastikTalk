@@ -15,9 +15,9 @@ android {
         applicationId = 'com.flastik.talk'
         minSdk = 21
         targetSdk = 36
-        versionCode = 457
+        versionCode = 500
         // Single source of truth: the value is also injected into TeamTalk client name.
-        versionName = '5.30.1'
+        versionName = '1.0'
 
         testInstrumentationRunner = 'androidx.test.runner.AndroidJUnitRunner'
     }

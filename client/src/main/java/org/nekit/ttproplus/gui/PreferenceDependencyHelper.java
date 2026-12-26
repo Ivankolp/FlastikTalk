@@ -39,33 +39,12 @@ public class PreferenceDependencyHelper {
     public static void onBindPreferenceView(Preference pref, View view) {
         if (pref == null || view == null) return;
         view.setTag(pref);
-
-        Long delay = pendingEntranceAnimations.remove(pref);
-        if (delay != null) {
-            float density = view.getContext() != null ? view.getContext().getResources().getDisplayMetrics().density : 2.5f;
-            float slideDistance = 45f * density;
-
-            view.setVisibility(View.VISIBLE);
-            view.setAlpha(0f);
-            view.setScaleY(0f);
-            view.setPivotY(0f);
-            view.setTranslationY(-slideDistance);
-
-            view.animate()
-                    .alpha(1f)
-                    .scaleY(1f)
-                    .translationY(0f)
-                    .setDuration(320)
-                    .setStartDelay(delay)
-                    .setInterpolator(new DecelerateInterpolator(1.8f))
-                    .start();
-        } else {
-            // Normal binding, ensure state is clean
-            if (view.getVisibility() != View.VISIBLE) view.setVisibility(View.VISIBLE);
-            if (view.getAlpha() != 1f) view.setAlpha(1f);
-            if (view.getScaleY() != 1f) view.setScaleY(1f);
-            if (view.getTranslationY() != 0f) view.setTranslationY(0f);
-        }
+        pendingEntranceAnimations.remove(pref);
+        // No entrance animations for instant, lag-free settings screens
+        if (view.getVisibility() != View.VISIBLE) view.setVisibility(View.VISIBLE);
+        if (view.getAlpha() != 1f) view.setAlpha(1f);
+        if (view.getScaleY() != 1f) view.setScaleY(1f);
+        if (view.getTranslationY() != 0f) view.setTranslationY(0f);
     }
 
     public static void setup(final PreferenceFragment fragment) {
@@ -197,35 +176,8 @@ public class PreferenceDependencyHelper {
             return;
         }
 
-        final int count = viewsToAnimate.size();
-        final AtomicInteger remaining = new AtomicInteger(count);
-        float density = listView.getContext() != null ? listView.getContext().getResources().getDisplayMetrics().density : 2.5f;
-        final float slideDistance = 45f * density;
-
-        for (int i = 0; i < count; i++) {
-            final View itemView = viewsToAnimate.get(i);
-            itemView.setPivotY(0f);
-            long delay = (count - 1 - i) * 30L; // reverse cascade: bottom up into switch!
-
-            itemView.animate()
-                    .alpha(0f)
-                    .scaleY(0f)
-                    .translationY(-slideDistance)
-                    .setDuration(240)
-                    .setStartDelay(delay)
-                    .setInterpolator(new AccelerateInterpolator(1.8f))
-                    .withEndAction(new Runnable() {
-                        @Override
-                        public void run() {
-                            itemView.setVisibility(View.INVISIBLE);
-                            if (remaining.decrementAndGet() == 0) {
-                                for (DependencyInfo d : list) {
-                                    d.parentGroup.removePreference(d.dependentPref);
-                                }
-                            }
-                        }
-                    })
-                    .start();
+        for (DependencyInfo d : list) {
+            d.parentGroup.removePreference(d.dependentPref);
         }
     }
 
