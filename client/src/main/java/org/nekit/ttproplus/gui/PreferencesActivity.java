@@ -414,7 +414,6 @@ public class PreferencesActivity extends PreferenceActivity implements TeamTalkC
             addPreferencesFromResource(R.xml.pref_general);
             PreferencesActivity.bindPreferenceSummaryToValue(findPreference(Preferences.PREF_GENERAL_NICKNAME));
             PreferencesActivity.bindPreferenceSummaryToValue(findPreference(Preferences.PREF_GENERAL_STATUSMSG));
-            PreferencesActivity.bindPreferenceSummaryToValue(findPreference(Preferences.PREF_GENERAL_CLIENTNAME));
 
             Preference recordingFormat = findPreference(Preferences.PREF_RECORDING_FORMAT);
             if (recordingFormat != null) {

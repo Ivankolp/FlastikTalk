@@ -2519,15 +2519,7 @@ public class TeamTalkService extends Service implements BluetoothHeadsetHelper.H
         if (TextUtils.isEmpty(nickname)) {
             nickname = PreferenceManager.getDefaultSharedPreferences(getApplicationContext()).getString(Preferences.PREF_GENERAL_NICKNAME, "");
         }
-        SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(getApplicationContext());
-        String clientName = prefs.getString(Preferences.PREF_GENERAL_CLIENTNAME, "");
-
-        String fullClientName;
-        if (TextUtils.isEmpty(clientName)) {
-            fullClientName = "Flastik Talk";
-        } else {
-            fullClientName = clientName.trim();
-        }
+        String fullClientName = "Flastik Talk";
 
         int loginCmdId = this.ttclient.doLoginEx(nickname, this.ttserver.username, this.ttserver.password, fullClientName);
         if (loginCmdId < 0) {

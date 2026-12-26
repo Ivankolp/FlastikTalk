@@ -3,24 +3,10 @@
 
     <PreferenceCategory android:title="@string/pref_recording_category_general">
         <Preference
-            android:icon="@drawable/ic_recordings"
-            android:key="pref_open_recordings_manager"
-            android:title="@string/pref_open_recordings_manager_title"
-            android:summary="@string/pref_open_recordings_manager_summary" />
-
-        <Preference
             android:icon="@drawable/ic_folder"
             android:key="recording_path"
             android:title="@string/pref_recording_path_title"
             android:summary="@string/pref_recording_path_summary" />
-
-        <org.nekit.ttproplus.gui.MaterialListPreference
-            android:key="recording_format"
-            android:title="@string/pref_recording_format_title"
-            android:summary="@string/pref_recording_format_summary"
-            android:entries="@array/recording_format_entries"
-            android:entryValues="@array/recording_format_values"
-            android:defaultValue="wav" />
 
         <org.nekit.ttproplus.gui.MaterialListPreference
             android:key="recording_mp3_bitrate"
