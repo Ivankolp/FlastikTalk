@@ -1,0 +1,130 @@
+plugins {
+    alias(libs.plugins.android.application)
+}
+
+android {
+    enableKotlin = false
+    namespace = 'org.nekit.ttproplus'
+    compileSdk {
+        version = release(36)
+    }
+    buildToolsVersion = '36.1.0'
+    ndkVersion = '29.0.14206865'
+
+    defaultConfig {
+        applicationId = 'com.flastik.talk'
+        minSdk = 21
+        targetSdk = 36
+        versionCode = 452
+        // Single source of truth: the value is also injected into TeamTalk client name.
+        versionName = '5.29.6'
+
+        testInstrumentationRunner = 'androidx.test.runner.AndroidJUnitRunner'
+    }
+
+    testOptions {
+        unitTests.returnDefaultValues = true
+    }
+
+    signingConfigs {
+        release {
+            storeFile = file('release.keystore')
+            storePassword = 'android'
+            keyAlias = 'release'
+            keyPassword = 'android'
+            enableV1Signing = true
+            enableV2Signing = true
+            enableV3Signing = true
+            enableV4Signing = true
+        }
+    }
+
+    buildTypes {
+        debug {
+            signingConfig = signingConfigs.release
+        }
+        release {
+            minifyEnabled = false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            signingConfig = signingConfigs.release
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+        coreLibraryDesugaringEnabled = true
+    }
+
+    buildFeatures {
+        buildConfig = true
+        viewBinding = true
+    }
+
+    androidResources {
+        generateLocaleConfig = true
+        noCompress 'wav', 'ogg'
+    }
+
+    splits {
+        abi {
+            enable = true
+            reset()
+            include 'arm64-v8a', 'armeabi-v7a'
+            universalApk = true
+        }
+    }
+
+    lint {
+        abortOnError = false
+        checkReleaseBuilds = false
+        disable += ['MissingTranslation', 'ExtraTranslation', 'GestureBackNavigation', 'WrongConstant']
+    }
+}
+
+dependencies {
+    coreLibraryDesugaring libs.desugar.jdk.libs
+    implementation libs.gson
+    implementation libs.androidx.annotation
+    implementation libs.androidx.appcompat
+    implementation libs.androidx.core
+    implementation libs.androidx.fragment
+    implementation libs.androidx.media
+    implementation libs.androidx.preference
+    implementation libs.androidx.viewpager
+    implementation libs.material
+    implementation files('libs/TeamTalk5.jar')
+
+    testImplementation libs.junit
+
+    androidTestImplementation libs.androidx.test.core
+    androidTestImplementation libs.androidx.test.runner
+    androidTestImplementation libs.androidx.test.rules
+}
+
+tasks.register('syncNativeLibraryVersion') {
+    doLast {
+        def ver = android.defaultConfig.versionName
+        println "Syncing native .so library version to: ${ver}"
+        def scriptFile = file("${projectDir}/tools/update_native_version.py")
+        if (!scriptFile.exists()) {
+            scriptFile = file("${rootDir}/tools/update_native_version.py")
+        }
+        def proc = ["python3", scriptFile.absolutePath, ver].execute(null, rootDir)
+        proc.waitForProcessOutput(System.out, System.err)
+        if (proc.exitValue() != 0) {
+            throw new GradleException("Failed to update native library version to ${ver}")
+        }
+    }
+}
+
+tasks.matching { it.name.startsWith('merge') && it.name.contains('JniLibFolders') }.configureEach {
+    dependsOn 'syncNativeLibraryVersion'
+}
+preBuild.dependsOn 'syncNativeLibraryVersion'
+
+tasks.withType(JavaCompile).configureEach {
+    options.fork = true
+    options.forkOptions.jvmArgs += ["-XX:+UseParallelGC"]
+}
+

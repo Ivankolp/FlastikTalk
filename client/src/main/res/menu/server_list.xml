@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+      xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <item
+        android:id="@+id/action_newserverentry"
+        android:icon="@drawable/ic_add"
+        android:orderInCategory="10"
+        android:title="@string/action_new_server"
+        android:contentDescription="@string/action_new_server"
+        app:showAsAction="always" />
+    <item
+        android:id="@+id/action_refreshserverlist"
+        android:icon="@drawable/ic_refresh"
+        android:orderInCategory="15"
+        android:title="@string/action_refresh"
+        android:contentDescription="@string/action_refresh"
+        app:showAsAction="always" />
+    <item
+        android:id="@+id/action_enter_joincode"
+        app:showAsAction="never"
+        android:orderInCategory="20"
+        android:title="@string/action_enter_joincode"/>
+    <item
+        android:id="@+id/action_import_serverlist"
+        app:showAsAction="ifRoom|withText"
+        android:orderInCategory="40"
+        android:title="@string/action_import_serverlist">
+    </item>
+    <item
+        android:id="@+id/action_export_serverlist"
+        app:showAsAction="ifRoom|withText"
+        android:orderInCategory="50"
+        android:title="@string/action_export_serverlist">
+    </item>
+    <item
+        android:id="@+id/action_settings"
+        android:orderInCategory="850"
+        app:showAsAction="never"
+        android:title="@string/action_settings"/>
+    <item
+        android:id="@+id/action_check_updates"
+        android:orderInCategory="900"
+        app:showAsAction="never"
+        android:title="@string/action_check_updates"/>
+    <item
+        android:id="@+id/action_exit"
+        android:orderInCategory="999"
+        app:showAsAction="never"
+        android:title="@string/action_exit"/>
+
+</menu>

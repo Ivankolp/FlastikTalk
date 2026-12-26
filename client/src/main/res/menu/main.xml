@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+      xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <item
+        android:id="@+id/action_mute_tts"
+        android:orderInCategory="80"
+        app:showAsAction="always"
+        android:icon="@drawable/speaker_blue"
+        android:title="@string/action_mute_tts"/>
+
+    <item
+        android:id="@+id/action_channel_toggle"
+        android:orderInCategory="90"
+        app:showAsAction="always"
+        android:title="@string/action_leave"/>
+
+    <item
+        android:id="@+id/action_select_users"
+        android:orderInCategory="95"
+        app:showAsAction="never"
+        android:title="@string/action_select_users"/>
+
+    <!-- Section 1: Channel & Broadcast -->
+    <item
+        android:id="@+id/menu_section_channel"
+        android:orderInCategory="100"
+        app:showAsAction="never"
+        android:title="@string/menu_section_channel_media">
+        <menu>
+            <item
+                android:id="@+id/action_statusnick"
+                android:title="@string/action_statusnick"/>
+            <item
+                android:id="@+id/action_newchannel"
+                android:title="@string/action_new_channel"/>
+            <item
+                android:id="@+id/action_edit"
+                android:title="@string/action_edit"/>
+            <item
+                android:id="@+id/action_join_channel_by_id"
+                android:title="@string/action_join_channel_by_id"/>
+            <item
+                android:id="@+id/action_stream"
+                android:title="@string/action_stream"/>
+            <item
+                android:id="@+id/action_pause"
+                android:title="@string/action_pause"/>
+            <item
+                android:id="@+id/action_upload"
+                android:title="@string/action_upload"/>
+            <item
+                android:id="@+id/action_voice_changer"
+                android:title="@string/voice_changer_title"/>
+            <item
+                android:id="@+id/action_share_screen"
+                android:title="@string/text_screenshare_start"/>
+            <item
+                android:id="@+id/action_screenshare_audio"
+                android:title="@string/pref_title_screenshare_audio_mode"/>
+            <item
+                android:id="@+id/action_broadcast"
+                android:title="@string/action_broadcast"/>
+        </menu>
+    </item>
+
+    <!-- Section 2: Audio Recording -->
+    <item
+        android:id="@+id/menu_section_recording"
+        android:orderInCategory="200"
+        app:showAsAction="never"
+        android:title="@string/menu_section_recording">
+        <menu>
+            <item
+                android:id="@+id/action_start_recording"
+                android:title="@string/action_start_recording"/>
+            <item
+                android:id="@+id/action_pause_recording"
+                android:title="@string/action_pause_recording"/>
+            <item
+                android:id="@+id/action_resume_recording"
+                android:title="@string/action_resume_recording"/>
+            <item
+                android:id="@+id/action_stop_recording"
+                android:title="@string/action_stop_recording"/>
+            <item
+                android:id="@+id/action_recordings"
+                android:title="@string/action_recordings"/>
+        </menu>
+    </item>
+
+    <!-- Section 3: Server & Management -->
+    <item
+        android:id="@+id/menu_section_server"
+        android:orderInCategory="300"
+        app:showAsAction="never"
+        android:title="@string/menu_section_server_admin">
+        <menu>
+            <item
+                android:id="@+id/action_online_users"
+                android:title="@string/online_users"/>
+            <item
+                android:id="@+id/action_user_accounts"
+                android:title="@string/action_user_accounts"/>
+            <item
+                android:id="@+id/action_server_properties"
+                android:title="@string/action_server_properties"/>
+            <item
+                android:id="@+id/action_banned_users"
+                android:title="@string/action_banned_users"/>
+            <item
+                android:id="@+id/action_chat_history"
+                android:title="@string/action_chat_history"/>
+            <item
+                android:id="@+id/action_network_monitor"
+                android:title="@string/action_network_monitor"/>
+            <item
+                android:id="@+id/action_server_stats"
+                android:title="@string/action_server_stats"/>
+            <item
+                android:id="@+id/action_publishsrv"
+                android:title="@string/action_publishsrv"/>
+        </menu>
+    </item>
+
+    <!-- Plugins -->
+    <item
+        android:id="@+id/action_plugins"
+        android:orderInCategory="900"
+        app:showAsAction="never"
+        android:title="@string/action_plugins"/>
+
+    <!-- Settings at root -->
+    <item
+        android:id="@+id/action_settings"
+        android:orderInCategory="999"
+        app:showAsAction="never"
+        android:title="@string/action_settings"/>
+
+</menu>

@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="app_language_entries">
+        <item>Системный (по умолчанию)</item>
+        <item>Русский</item>
+        <item>English</item>
+    </string-array>
+    <string-array name="app_language_values">
+        <item>system</item>
+        <item>ru</item>
+        <item>en</item>
+    </string-array>
+    <string-array name="audio_input_source_entries">
+        <item>Микрофон</item>
+        <item>Внутренний звук</item>
+        <item>Смешанный (микрофон + внутр. звук)</item>
+    </string-array>
+    <string-array name="bg_mgmt_display_type_entries">
+        <item>Плавающее окно</item>
+        <item>Уведомление</item>
+    </string-array>
+    <string-array name="default_file_manager_entries">
+        <item>Спрашивать каждый раз</item>
+        <item>Системный проводник</item>
+        <item>Встроенный проводник</item>
+    </string-array>
+    <string-array name="display_button_size_entries">
+        <item>Маленький</item>
+        <item>Средний</item>
+        <item>Большой</item>
+    </string-array>
+    <string-array name="display_button_size_values">
+        <item>small</item>
+        <item>medium</item>
+        <item>large</item>
+    </string-array>
+    <string-array name="pref_tts_language_behavior_entries">
+        <item>Следовать языку приложения</item>
+        <item>Системный по умолчанию</item>
+    </string-array>
+    <string-array name="recording_format_entries">
+        <item>WAV (без сжатия)</item>
+        <item>MP3</item>
+        <item>Формат кодека канала</item>
+    </string-array>
+    <string-array name="recording_mp3_bitrate_entries">
+        <item>16 кбит/с</item>
+        <item>32 кбит/с</item>
+        <item>64 кбит/с</item>
+        <item>128 кбит/с</item>
+        <item>256 кбит/с</item>
+        <item>320 кбит/с</item>
+    </string-array>
+    <string-array name="sound_pack_entries">
+        <item>По умолчанию (встроенные)</item>
+        <item>Default Windows</item>
+        <item>Legacy Android</item>
+        <item>Majorly-G</item>
+        <item>Old</item>
+        <item>Team Talk Pro</item>
+        <item>Пользовательский</item>
+        <item>Без звука</item>
+    </string-array>
+    <string-array name="theme_entries">
+        <item>Тёмная тема</item>
+        <item>Светлая тема</item>
+        <item>Системная (как в телефоне)</item>
+    </string-array>
+    <string-array name="pref_recording_session_mode_entries">
+        <item>Останавливать запись при смене комнат (не начинать новую)</item>
+        <item>Автопродолжение записи при переходах между комнатами</item>
+    </string-array>
+    <string-array name="pref_recording_session_mode_values">
+        <item>stop</item>
+        <item>continuous</item>
+    </string-array>
+    <string-array name="pref_recording_silence_pause_entries">
+        <item>Выключено (писать непрерывно)</item>
+        <item>Через 10 секунд тишины</item>
+        <item>Через 20 секунд тишины</item>
+        <item>Через 30 секунд тишины</item>
+        <item>Через 60 секунд тишины</item>
+    </string-array>
+
+    <string-array name="audio_ducking_level_entries">
+        <item>10% (Сильное приглушение)</item>
+        <item>20% (Рекомендуемое)</item>
+        <item>30% (Умеренное)</item>
+        <item>50% (Мягкое)</item>
+    </string-array>
+    <string-array name="audio_ducking_level_values">
+        <item>10</item>
+        <item>20</item>
+        <item>30</item>
+        <item>50</item>
+    </string-array>
+    <string-array name="audio_ducking_trigger_entries">
+        <item>При любой речи в канале</item>
+        <item>Только когда говорю я</item>
+    </string-array>
+    <string-array name="audio_ducking_trigger_values">
+        <item>all</item>
+        <item>tx</item>
+    </string-array>
+
+</resources>

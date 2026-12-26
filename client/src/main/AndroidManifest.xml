@@ -1,0 +1,345 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    >
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.TTS_SERVICE" />
+        </intent>
+    </queries>
+    <!-- RECORD_AUDIO is needed to create an audio recorder -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO"></uses-permission>
+    <!-- MODIFY_AUDIO_SETTINGS is needed to use audio effects such as environmental reverb -->
+    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS"></uses-permission>
+    <!-- INTERNET is needed to use a URI-based audio player, depending on the URI -->
+    <uses-permission android:name="android.permission.INTERNET"></uses-permission>
+    <!-- ACCESS_NETWORK_STATE is needed for seamless Wi-Fi/LTE/VPN switching -->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <!-- VIBRATE is needed to vibrate on up/down of tx button -->
+    <uses-permission android:name="android.permission.VIBRATE"></uses-permission>
+    <!-- READ_EXTERNAL_STORAGE and WRITE_EXTERNAL_STORAGE are needed for file transfer facilities -->
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32"></uses-permission>
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="29"></uses-permission>
+    <!-- Media read permissions for modern Android -->
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES"></uses-permission>
+    <uses-permission android:name="android.permission.READ_MEDIA_VIDEO"></uses-permission>
+    <uses-permission android:name="android.permission.READ_MEDIA_AUDIO"></uses-permission>
+    <!-- WAKE_LOCK is needed to keep connection alive when screen dims out -->
+    <uses-permission android:name="android.permission.WAKE_LOCK"></uses-permission>
+    <!-- READ_PHONE_STATE is needed to suspend on incoming call -->
+    <uses-permission android:name="android.permission.READ_PHONE_STATE"></uses-permission>
+    <!-- BLUETOOTH is needed to use bluetooth headset microphone -->
+    <uses-permission android:name="android.permission.BLUETOOTH" android:maxSdkVersion="30"></uses-permission>
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT"></uses-permission>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE"></uses-permission>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE"></uses-permission>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION"></uses-permission>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK"></uses-permission>
+    <uses-feature android:name="android.hardware.sensor.proximity" android:required="false"></uses-feature>
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" android:maxSdkVersion="35" />
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+    <uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+
+    <supports-screens
+        android:smallScreens="true"
+        android:normalScreens="true"
+        android:largeScreens="true"
+        android:xlargeScreens="true"
+        android:anyDensity="true"
+        android:resizeable="true" />
+
+    <application
+        android:name=".gui.TeamTalkApp"
+        android:allowBackup="true"
+        android:hardwareAccelerated="true"
+        android:largeHeap="true"
+        android:icon="@drawable/ic_launcher"
+        android:label="@string/app_name"
+        android:theme="@style/AppTheme"
+        android:usesCleartextTraffic="true"
+        android:requestLegacyExternalStorage="true"
+        android:resizeableActivity="true"
+        android:supportsRtl="true">
+
+        <meta-data
+            android:name="android.max_aspect"
+            android:value="2.5" />
+        <meta-data
+            android:name="android.min_aspect"
+            android:value="1.0" />
+
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
+
+        <activity
+            android:name=".gui.WebLoginActivity"
+            android:label="@string/title_activity_web_login"
+            android:theme="@style/AppTheme.NoActionBar"
+            android:exported="false">
+        </activity>
+
+        <activity
+            android:name=".gui.ServerListActivity"
+            android:icon="@drawable/ic_launcher"
+            android:launchMode="singleTop"
+            android:exported="true">
+
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+
+                <data android:scheme="tt" />
+            </intent-filter>
+            <!-- Handle .tt files via file/content schemes -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="file" />
+                <data android:scheme="content" />
+                <data android:host="*" />
+                <data android:mimeType="*/*" />
+                <data android:pathPattern=".*\\.tt" />
+                <data android:pathPattern=".*\\.TT" />
+                <data android:pathSuffix=".tt" />
+                <data android:pathSuffix=".TT" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="file" />
+                <data android:scheme="content" />
+                <data android:mimeType="application/octet-stream" />
+                <data android:mimeType="application/xml" />
+                <data android:mimeType="text/xml" />
+                <data android:mimeType="text/plain" />
+                <data android:mimeType="application/x-teamtalk" />
+            </intent-filter>
+            <!-- Handle shared .tt files via Share/Send -->
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="*/*" />
+                <data android:mimeType="application/octet-stream" />
+                <data android:mimeType="application/xml" />
+                <data android:mimeType="text/xml" />
+                <data android:mimeType="text/plain" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".gui.WelcomeActivity"
+            android:label="@string/welcome_title"
+            android:theme="@style/AppTheme.NoActionBar"
+            android:exported="false" />
+
+        <activity
+            android:name=".gui.ServerEntryActivity"
+            android:label="@string/title_activity_server_entry"
+            android:exported="false">
+        </activity>
+
+        <activity
+            android:name=".gui.MainActivity"
+            android:configChanges="orientation|screenSize"
+            android:label="@string/title_activity_main"
+            android:launchMode="singleTop"
+            android:windowSoftInputMode="stateUnchanged|adjustResize"
+            android:exported="false">
+        </activity>
+
+        <activity
+            android:name=".gui.ChannelPropActivity"
+            android:label="@string/title_activity_channel_prop"
+            android:exported="false">
+        </activity>
+
+        <activity
+            android:name=".gui.StreamMediaActivity"
+            android:label="@string/title_activity_stream_media"
+            android:exported="false">
+        </activity>
+
+        <service
+            android:name="org.nekit.ttproplus.backend.TeamTalkService"
+            android:foregroundServiceType="microphone|mediaPlayback|mediaProjection"
+            android:enabled="true"
+            android:exported="false"
+            android:stopWithTask="false" />
+
+
+        <activity
+            android:name=".gui.CustomFilePickerActivity"
+            android:label="@string/custom_picker_title"
+            android:exported="false" />
+
+        <activity
+            android:name=".gui.UserPropActivity"
+            android:label="@string/title_activity_user_prop"
+            android:exported="false">
+        </activity>
+
+        <activity
+            android:name=".gui.TextMessageActivity"
+            android:label="@string/title_activity_text_message"
+            android:exported="false">
+        </activity>
+
+        <activity
+            android:name=".gui.SimpleChatActivity"
+            android:label="@string/chat_dialog_title"
+            android:windowSoftInputMode="stateUnchanged|adjustResize"
+            android:exported="false">
+        </activity>
+
+        <activity
+            android:name=".gui.PreferencesActivity"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize"
+            android:resizeableActivity="true"
+            android:label="@string/title_activity_preferences"
+            android:exported="false">
+        </activity>
+
+        <activity
+            android:name=".gui.ProfileActivity"
+            android:label="@string/profile_title"
+            android:theme="@style/AppTheme.NoActionBar"
+            android:exported="false" />
+
+        <activity
+            android:name=".gui.SoundThemesActivity"
+            android:label="@string/sound_theme_title"
+            android:theme="@style/AppTheme.NoActionBar"
+            android:exported="false" />
+
+        <activity
+            android:name=".gui.SoundThemeEditActivity"
+            android:label="@string/sound_theme_title"
+            android:theme="@style/AppTheme.NoActionBar"
+            android:exported="false" />
+
+        <activity
+            android:name=".gui.AudioCodecActivity"
+            android:label="@string/title_activity_audio_codec"
+            android:exported="false">
+        </activity>
+
+        <activity
+            android:name=".gui.OnlineUsersActivity"
+            android:label="@string/online_users"
+            android:exported="false">
+        </activity>
+
+        <activity
+            android:name=".gui.SelectUsersActivity"
+            android:label="@string/action_select_users"
+            android:exported="false" />
+
+        <activity
+            android:name=".gui.UserAccountsActivity"
+            android:label="@string/user_accounts"
+            android:exported="false" />
+
+        <activity
+            android:name=".gui.UserAccountEditActivity"
+            android:label="@string/title_activity_user_account_edit"
+            android:exported="false" />
+
+        <activity
+            android:name=".gui.ServerPropActivity"
+            android:label="@string/action_server_properties"
+            android:exported="false" />
+
+        <activity
+            android:name=".gui.ServerBannedUsersActivity"
+            android:label="@string/title_activity_server_banned_users"
+            android:exported="false" />
+
+        <activity
+            android:name=".gui.ChannelBannedUsersActivity"
+            android:label="@string/title_activity_channel_banned_users"
+            android:exported="false" />
+
+        <activity
+            android:name=".gui.ServerStatsActivity"
+            android:label="@string/title_activity_server_stats"
+            android:exported="false" />
+
+        <activity
+            android:name=".gui.EqualizerActivity"
+            android:label="@string/title_equalizer"
+            android:theme="@style/AppTheme"
+            android:exported="false" />
+
+        <activity
+            android:name=".gui.ChatHistoryActivity"
+            android:label="@string/title_activity_chat_history"
+            android:theme="@style/AppTheme"
+            android:exported="false" />
+
+        <activity
+            android:name=".gui.NetworkMonitorActivity"
+            android:label="@string/title_activity_network_monitor"
+            android:theme="@style/AppTheme"
+            android:exported="false" />
+
+        <activity
+            android:name=".gui.RecordingsActivity"
+            android:label="@string/title_activity_recordings"
+            android:theme="@style/AppTheme"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize"
+            android:exported="false" />
+
+        <service
+            android:name=".gui.RecordingPlaybackService"
+            android:foregroundServiceType="mediaPlayback"
+            android:enabled="true"
+            android:exported="false" />
+
+        <receiver android:name=".gui.MediaButtonEventReceiver"
+            android:enabled="true"
+            android:exported="true">
+            <intent-filter android:priority="2147483647">
+                <action android:name="android.intent.action.MEDIA_BUTTON" />
+            </intent-filter>
+        </receiver>
+
+        <activity
+            android:name=".gui.PluginManagerActivity"
+            android:label="@string/title_activity_plugin_manager"
+            android:theme="@style/AppTheme"
+            android:exported="false" />
+
+        <activity
+            android:name=".gui.IgnoreListActivity"
+            android:label="@string/title_activity_ignore_list"
+            android:theme="@style/AppTheme"
+            android:exported="false" />
+
+        <activity
+            android:name=".gui.CrashReportActivity"
+            android:label="@string/crash_title"
+            android:theme="@style/AppTheme.NoActionBar"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize"
+            android:process=":crash"
+            android:launchMode="singleTask"
+            android:exported="false" />
+
+    </application>
+
+</manifest>

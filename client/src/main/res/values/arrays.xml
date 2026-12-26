@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="app_language_entries">
+        <item>System default</item>
+        <item>Русский</item>
+        <item>English</item>
+    </string-array>
+    <string-array name="app_language_values">
+        <item>system</item>
+        <item>ru</item>
+        <item>en</item>
+    </string-array>
+    <string-array name="audio_input_source_entries">
+        <item>Microphone</item>
+        <item>Internal Audio</item>
+        <item>Mixed (Mic + Internal)</item>
+    </string-array>
+    <string-array name="audio_input_source_values">
+        <item>mic</item>
+        <item>internal</item>
+        <item>mixed</item>
+    </string-array>
+    <string-array name="bg_mgmt_display_type_entries">
+        <item>Floating Window</item>
+        <item>Notification</item>
+    </string-array>
+    <string-array name="bg_mgmt_display_type_values">
+        <item>window</item>
+        <item>notification</item>
+    </string-array>
+    <string-array name="default_file_manager_entries">
+        <item>Ask every time</item>
+        <item>System File Picker</item>
+        <item>Built-in File Picker</item>
+    </string-array>
+    <string-array name="default_file_manager_values">
+        <item>ask</item>
+        <item>system</item>
+        <item>builtin</item>
+    </string-array>
+    <string-array name="display_button_size_entries">
+        <item>Small</item>
+        <item>Medium</item>
+        <item>Large</item>
+    </string-array>
+    <string-array name="display_button_size_values">
+        <item>small</item>
+        <item>medium</item>
+        <item>large</item>
+    </string-array>
+    <string-array name="pref_tts_language_behavior_entries">
+        <item>Follow Application Language</item>
+        <item>System Default</item>
+    </string-array>
+    <string-array name="pref_tts_language_behavior_values">
+        <item>follow_app</item>
+        <item>system_default</item>
+    </string-array>
+    <string-array name="recording_format_entries">
+        <item>WAV (uncompressed)</item>
+        <item>MP3</item>
+        <item>Channel Codec Format</item>
+    </string-array>
+    <string-array name="recording_format_values">
+        <item>wav</item>
+        <item>mp3</item>
+        <item>codec</item>
+    </string-array>
+    <string-array name="recording_mp3_bitrate_entries">
+        <item>16 kbps</item>
+        <item>32 kbps</item>
+        <item>64 kbps</item>
+        <item>128 kbps</item>
+        <item>256 kbps</item>
+        <item>320 kbps</item>
+    </string-array>
+    <string-array name="recording_mp3_bitrate_values">
+        <item>16</item>
+        <item>32</item>
+        <item>64</item>
+        <item>128</item>
+        <item>256</item>
+        <item>320</item>
+    </string-array>
+    <string-array name="sound_pack_entries">
+        <item>Default</item>
+        <item>Default Windows</item>
+        <item>Legacy Android</item>
+        <item>Majorly-G</item>
+        <item>Old</item>
+        <item>Team Talk Pro</item>
+        <item>Custom</item>
+        <item>Silent</item>
+    </string-array>
+    <string-array name="sound_pack_values">
+        <item>default</item>
+        <item>Default Windows</item>
+        <item>Legacy Android</item>
+        <item>Majorly-G</item>
+        <item>Old</item>
+        <item>Team Talk Pro</item>
+        <item>custom</item>
+        <item>silent</item>
+    </string-array>
+    <string-array name="theme_entries">
+        <item>Dark Theme</item>
+        <item>Light Theme</item>
+        <item>System Default</item>
+    </string-array>
+    <string-array name="theme_values">
+        <item>dark</item>
+        <item>white</item>
+        <item>auto</item>
+    </string-array>
+    <string-array name="pref_recording_session_mode_entries">
+        <item>Stop recording on room switch (do not start new)</item>
+        <item>Auto-continue recording across rooms</item>
+    </string-array>
+    <string-array name="pref_recording_session_mode_values">
+        <item>stop</item>
+        <item>continuous</item>
+    </string-array>
+    <string-array name="pref_recording_silence_pause_entries">
+        <item>Disabled (record continuously)</item>
+        <item>After 10 seconds of silence</item>
+        <item>After 20 seconds of silence</item>
+        <item>After 30 seconds of silence</item>
+        <item>After 60 seconds of silence</item>
+    </string-array>
+    <string-array name="pref_recording_silence_pause_values">
+        <item>0</item>
+        <item>10</item>
+        <item>20</item>
+        <item>30</item>
+        <item>60</item>
+    </string-array>
+
+    <string-array name="audio_ducking_level_entries">
+        <item>10% (Strong attenuation)</item>
+        <item>20% (Recommended)</item>
+        <item>30% (Moderate)</item>
+        <item>50% (Soft)</item>
+    </string-array>
+    <string-array name="audio_ducking_level_values">
+        <item>10</item>
+        <item>20</item>
+        <item>30</item>
+        <item>50</item>
+    </string-array>
+    <string-array name="audio_ducking_trigger_entries">
+        <item>When anyone in channel speaks</item>
+        <item>Only when I transmit</item>
+    </string-array>
+    <string-array name="audio_ducking_trigger_values">
+        <item>all</item>
+        <item>tx</item>
+    </string-array>
+
+</resources>

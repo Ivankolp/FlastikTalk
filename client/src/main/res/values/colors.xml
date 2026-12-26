@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Material You (Material 3) Baseline Light Palette -->
+    <color name="colorPrimary">#0B57D0</color>
+    <color name="colorOnPrimary">#FFFFFF</color>
+    <color name="colorPrimaryDark">#041E49</color>
+    <color name="colorAccent">#0B57D0</color>
+    <color name="colorPrimaryContainer">#D3E3FD</color>
+    <color name="colorOnPrimaryContainer">#041E49</color>
+
+    <color name="colorSecondary">#00639B</color>
+    <color name="colorOnSecondary">#FFFFFF</color>
+    <color name="colorSecondaryContainer">#C2E7FF</color>
+    <color name="colorOnSecondaryContainer">#001D32</color>
+
+    <color name="colorTertiary">#006A6A</color>
+    <color name="colorOnTertiary">#FFFFFF</color>
+    <color name="colorTertiaryContainer">#6FF7F7</color>
+    <color name="colorOnTertiaryContainer">#002020</color>
+
+    <!-- Surfaces & Backgrounds -->
+    <color name="windowBackground">#FDFBFE</color>
+    <color name="surfaceColor">#F0F4F9</color>
+    <color name="surfaceVariant">#E1E2EC</color>
+    <color name="surfaceContainerLow">#F7F9FF</color>
+    <color name="surfaceContainerHigh">#E9EEF6</color>
+    <color name="surfaceContainerHighest">#E1E7F0</color>
+    <color name="statusBarColor">#FDFBFE</color>
+
+    <!-- Legacy Tab support (if used) -->
+    <color name="tabLayoutBackground">#FDFBFE</color>
+    <color name="tabLayoutTextColor">#44474E</color>
+    <color name="tabLayoutIndicatorColor">#0B57D0</color>
+
+    <!-- Typography & Outlines -->
+    <color name="textPrimary">#1F1F1F</color>
+    <color name="textSecondary">#44474E</color>
+    <color name="textTertiary">#74777F</color>
+    <color name="colorOutline">#74777F</color>
+    <color name="dividerColor">#E0E3E7</color>
+    <color name="editTextBackground">#EEF2F6</color>
+
+    <!-- Logs & Server Info -->
+    <color name="logBackground">#FFF8E1</color>
+    <color name="logTextColor">#B06000</color>
+    <color name="logTimeColor">#8C736B</color>
+    <color name="srvInfoBackground">#E8F5E9</color>
+    <color name="srvInfoTitleColor">#1B5E20</color>
+    <color name="srvInfoTextColor">#2E7D32</color>
+    <color name="srvInfoTimeColor">#4CAF50</color>
+
+    <!-- Settings / Cards -->
+    <color name="settingsCardBackground">#FFFFFF</color>
+    <color name="settingsCardBorder">#E0E3E7</color>
+    <color name="settingsInputBackground">#F0F4F9</color>
+    <color name="settingsInputBorder">#C4C7D0</color>
+    <color name="settingsSectionHeader">#0B57D0</color>
+    <color name="settingsAccent">#0B57D0</color>
+    <color name="settingsAccentLight">#D3E3FD</color>
+    <color name="settingsWarningBg">#FFEDE0</color>
+    <color name="settingsWarningText">#B3261E</color>
+    <color name="settingsDivider">#E0E3E7</color>
+</resources>
