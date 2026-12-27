@@ -63,7 +63,7 @@ public class AppUpdateManager {
                     if (userInitiated) {
                         mainHandler.post(() -> {
                             if (!activity.isFinishing()) {
-                                Toast.makeText(activity, R.string.update_up_to_date, Toast.LENGTH_SHORT).show();
+                                Toast.makeText(activity, activity.getString(R.string.update_already_latest, BuildConfig.VERSION_NAME), Toast.LENGTH_LONG).show();
                             }
                         });
                     }
