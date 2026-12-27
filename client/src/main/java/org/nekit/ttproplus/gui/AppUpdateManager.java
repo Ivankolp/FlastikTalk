@@ -142,7 +142,7 @@ public class AppUpdateManager {
                 }
 
                 final String finalApkUrl = apkDownloadUrl;
-                final String finalApkName = !TextUtils.isEmpty(apkName) ? apkName : "TeamTalkProPlus-" + tagName + ".apk";
+                final String finalApkName = !TextUtils.isEmpty(apkName) ? apkName : "FlastikTalk-" + tagName + ".apk";
                 final long finalApkSize = apkSize;
 
                 String currentVersion = BuildConfig.VERSION_NAME;
@@ -403,7 +403,7 @@ public class AppUpdateManager {
 
     private static HttpURLConnection openConnectionFollowRedirects(URL url, String acceptHeader) throws Exception {
         HttpURLConnection conn = (HttpURLConnection) url.openConnection();
-        conn.setRequestProperty("User-Agent", "TeamTalkProPlus-Android/" + BuildConfig.VERSION_NAME);
+        conn.setRequestProperty("User-Agent", "FlastikTalk-Android/" + BuildConfig.VERSION_NAME);
         if (acceptHeader != null) {
             conn.setRequestProperty("Accept", acceptHeader);
         }
@@ -422,7 +422,7 @@ public class AppUpdateManager {
                 conn.disconnect();
                 url = new URL(newUrl);
                 conn = (HttpURLConnection) url.openConnection();
-                conn.setRequestProperty("User-Agent", "TeamTalkProPlus-Android/" + BuildConfig.VERSION_NAME);
+                conn.setRequestProperty("User-Agent", "FlastikTalk-Android/" + BuildConfig.VERSION_NAME);
                 if (acceptHeader != null) {
                     conn.setRequestProperty("Accept", acceptHeader);
                 }

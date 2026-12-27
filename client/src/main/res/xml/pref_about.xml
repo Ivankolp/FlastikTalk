@@ -5,7 +5,7 @@
         <org.nekit.ttproplus.gui.MaterialPreference
             android:key="pref_about_client_version"
             android:title="@string/about_client_version_title"
-            android:summary="1.0 (502)" />
+            android:summary="1.0 (503)" />
         <org.nekit.ttproplus.gui.MaterialPreference
             android:key="pref_about_dll_version"
             android:title="@string/about_dll_version_title"
