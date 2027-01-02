@@ -417,6 +417,7 @@ public class TeamTalkService extends Service implements BluetoothHeadsetHelper.H
     private final Set<Integer> talkingPeerUserIds = java.util.concurrent.ConcurrentHashMap.newKeySet();
     private volatile long lastPeerVoiceActivityTime = 0;
     private final Map<Integer, Integer> originalMediaFileVolumes = new java.util.concurrent.ConcurrentHashMap<>();
+    private final Map<Integer, Integer> customMediaFileVolumes = new java.util.concurrent.ConcurrentHashMap<>();
     private boolean isMyselfTalking = false;
     private boolean isAudioDucked = false;
     private final Handler duckingHandler = new Handler(Looper.getMainLooper());
@@ -490,6 +491,7 @@ public class TeamTalkService extends Service implements BluetoothHeadsetHelper.H
             setAudioDucked(false);
         }
         this.originalMediaFileVolumes.clear();
+        this.customMediaFileVolumes.clear();
         disablePhoneCallReaction();
         unwatchBluetoothHeadset();
         if (isRecording()) {
@@ -2194,6 +2196,25 @@ public class TeamTalkService extends Service implements BluetoothHeadsetHelper.H
         displayNotification(true);
     }
 
+    public void setCustomMediaFileVolume(int userId, int refVolume) {
+        if (userId > 0) {
+            this.customMediaFileVolumes.put(userId, refVolume);
+        }
+    }
+
+    public void applyGlobalMediaFileVolume(int percent) {
+        this.customMediaFileVolumes.clear();
+        if (this.ttclient == null || this.users == null) return;
+        int refVol = Utils.refVolume(percent);
+        for (User u : this.users.values()) {
+            if (u != null && u.nUserID > 0) {
+                u.nVolumeMediaFile = refVol;
+                this.ttclient.setUserVolume(u.nUserID, StreamType.STREAMTYPE_MEDIAFILE_AUDIO, refVol);
+                this.ttclient.pumpMessage(500, u.nUserID);
+            }
+        }
+    }
+
     public void syncToUserCache(User user) {
         String cacheid = UserCached.getCacheID(user);
         if (!cacheid.isEmpty()) {
@@ -2874,6 +2895,7 @@ public class TeamTalkService extends Service implements BluetoothHeadsetHelper.H
         this.users.remove(Integer.valueOf(user.nUserID));
         this.talkingPeerUserIds.remove(Integer.valueOf(user.nUserID));
         this.originalMediaFileVolumes.remove(Integer.valueOf(user.nUserID));
+        this.customMediaFileVolumes.remove(Integer.valueOf(user.nUserID));
         checkAudioDucking();
         String name = Utils.getDisplayName(getBaseContext(), user);
         MyTextMessage msg = MyTextMessage.createLogMsg(Integer.MIN_VALUE, name + " " + getResources().getString(R.string.text_cmd_userloggedout));
@@ -2935,11 +2957,10 @@ public class TeamTalkService extends Service implements BluetoothHeadsetHelper.H
         }
         SharedPreferences pref = PreferenceManager.getDefaultSharedPreferences(getApplicationContext());
         int mf_volume = pref.getInt(Preferences.PREF_SOUNDSYSTEM_MEDIAFILE_VOLUME, 15);
-        if (this.isAudioDucked) {
-            this.originalMediaFileVolumes.put(user.nUserID, mf_volume);
-        }
-        int targetVol = (this.isAudioDucked) ? Math.round(mf_volume * getAudioDuckingFactor()) : mf_volume;
-        this.ttclient.setUserVolume(user.nUserID, 4, Utils.refVolume(targetVol));
+        Integer customRef = this.customMediaFileVolumes.get(user.nUserID);
+        int targetRef = (customRef != null) ? customRef : Utils.refVolume(mf_volume);
+        user.nVolumeMediaFile = targetRef;
+        this.ttclient.setUserVolume(user.nUserID, StreamType.STREAMTYPE_MEDIAFILE_AUDIO, targetRef);
         this.ttclient.pumpMessage(500, user.nUserID);
         if (!UserCached.getCacheID(user).isEmpty()) {
             UserAccount myaccount = new UserAccount();

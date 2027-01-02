@@ -17,17 +17,28 @@ public class SeekBarPreference extends DialogPreference implements OnSeekBarChan
 
     int value = 100;
     int defaultValue = 100;
+    private CharSequence baseSummary;
 
     public SeekBarPreference(Context context, AttributeSet attrs) {
         super(context, attrs);
         defaultValue = attrs.getAttributeIntValue("http://schemas.android.com/apk/res/android", "defaultValue", 100);
         value = defaultValue;
+        baseSummary = getSummary();
     }
 
     public SeekBarPreference(Context context, AttributeSet attrs, int defStyle) {
         super(context, attrs, defStyle);
         defaultValue = attrs.getAttributeIntValue("http://schemas.android.com/apk/res/android", "defaultValue", 100);
         value = defaultValue;
+        baseSummary = getSummary();
+    }
+
+    private void updateSummaryText() {
+        if (baseSummary != null && baseSummary.length() > 0) {
+            setSummary(baseSummary + " (" + value + "%)");
+        } else {
+            setSummary(value + "%");
+        }
     }
 
     @Override
@@ -38,6 +49,7 @@ public class SeekBarPreference extends DialogPreference implements OnSeekBarChan
             value = (defVal instanceof Integer) ? (Integer) defVal : defaultValue;
             persistInt(value);
         }
+        updateSummaryText();
     }
 
     @Override
@@ -102,6 +114,8 @@ public class SeekBarPreference extends DialogPreference implements OnSeekBarChan
                     if (callChangeListener(currentValue[0])) {
                         value = currentValue[0];
                         persistInt(value);
+                        updateSummaryText();
+                        notifyChanged();
                     }
                 })
                 .setNegativeButton(android.R.string.cancel, null)

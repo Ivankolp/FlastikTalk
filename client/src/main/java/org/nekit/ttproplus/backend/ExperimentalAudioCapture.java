@@ -92,7 +92,18 @@ public final class ExperimentalAudioCapture {
     private long lastRestartUptimeMs = 0;
     private volatile int screenShareAudioMode = ScreenShareAudioHelper.MODE_BOTH;
     private volatile boolean micEnhancementEnabled = false;
+    private volatile float internalAudioGain = 0.30f;
     private volatile VoiceActivationListener voiceActivationListener;
+
+    private float readInternalAudioGain(SharedPreferences prefs) {
+        try {
+            int gainInt = prefs.getInt(Preferences.PREF_INTERNAL_AUDIO_GAIN, 30);
+            gainInt = Math.max(0, Math.min(100, gainInt));
+            return gainInt / 100.0f;
+        } catch (Exception ignored) {
+            return 0.30f;
+        }
+    }
 
     private final Runnable restartRunnable = new Runnable() {
         @Override
@@ -737,15 +748,24 @@ public final class ExperimentalAudioCapture {
         byte[] internalBuffer = new byte[frameBytes];
         AudioBlock block = new AudioBlock();
 
-        float internalGain = 0.3f;
+        SharedPreferences prefs = null;
+        SharedPreferences.OnSharedPreferenceChangeListener gainListener = null;
         try {
-            SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(this.context);
-            int gainInt = prefs.getInt("internal_audio_gain_seekbar", 30);
-            float norm = gainInt / 100.0f;
-            internalGain = norm * norm;
+            prefs = PreferenceManager.getDefaultSharedPreferences(this.context);
+            this.internalAudioGain = readInternalAudioGain(prefs);
+            final SharedPreferences finalPrefs = prefs;
+            gainListener = new SharedPreferences.OnSharedPreferenceChangeListener() {
+                @Override
+                public void onSharedPreferenceChanged(SharedPreferences sp, String key) {
+                    if (Preferences.PREF_INTERNAL_AUDIO_GAIN.equals(key)) {
+                        ExperimentalAudioCapture.this.internalAudioGain = readInternalAudioGain(finalPrefs);
+                    }
+                }
+            };
+            prefs.registerOnSharedPreferenceChangeListener(gainListener);
         } catch (Exception ignored) {
         }
-
+        try {
         byte[][] ringBuffer = (byte[][]) Array.newInstance(Byte.TYPE, 2, frameBytes);
         int ringWriteIdx = 0;
         int ringCount = 0;
@@ -868,12 +888,10 @@ public final class ExperimentalAudioCapture {
                 }
                 if (screenMode != ScreenShareAudioHelper.MODE_SCREEN_ONLY) {
                     MicrophoneEqualizer.process(micBuffer, 0, frameBytes, session.sampleRate, session.channels);
-                }
-                mixInternalAudio(session, micBuffer, internalBuffer, frameBytes, internalGain, screenMode);
-                if (screenMode != ScreenShareAudioHelper.MODE_SCREEN_ONLY) {
                     VoiceChanger.process(micBuffer, 0, frameBytes, session.sampleRate, session.channels);
+                    applyGain(micBuffer, session.gainMultiplier);
                 }
-                applyGain(micBuffer, session.gainMultiplier);
+                mixInternalAudio(session, micBuffer, internalBuffer, frameBytes, this.internalAudioGain, screenMode);
 
                 block.nStreamID = session.streamId;
                 block.uStreamTypes = 1;
@@ -884,6 +902,14 @@ public final class ExperimentalAudioCapture {
                 block.lpRawAudio = micBuffer;
                 insertBlockToClients(block);
                 sampleIndex += session.frameSamples;
+            }
+        }
+        } finally {
+            if (prefs != null && gainListener != null) {
+                try {
+                    prefs.unregisterOnSharedPreferenceChangeListener(gainListener);
+                } catch (Exception ignored) {
+                }
             }
         }
     }

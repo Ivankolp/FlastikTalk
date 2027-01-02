@@ -291,6 +291,9 @@ public class UserPropActivity extends AppCompatActivity implements TeamTalkConne
                 cached.nVolumeVoice = refVol;
             }
         }
+        if (this.voiceVol != null) {
+            this.voiceVol.setContentDescription(getString(R.string.voicevolume) + ": " + progress + "%");
+        }
     }
 
     private void applyMediaVolume(int progress) {
@@ -302,11 +305,17 @@ public class UserPropActivity extends AppCompatActivity implements TeamTalkConne
             c.pumpMessage(ClientEvent.CLIENTEVENT_USER_STATECHANGE, this.user.nUserID);
         }
         TeamTalkService srv = getService();
-        if (srv != null && srv.getUsers() != null) {
-            User cached = srv.getUsers().get(Integer.valueOf(this.user.nUserID));
-            if (cached != null) {
-                cached.nVolumeMediaFile = refVol;
+        if (srv != null) {
+            srv.setCustomMediaFileVolume(this.user.nUserID, refVol);
+            if (srv.getUsers() != null) {
+                User cached = srv.getUsers().get(Integer.valueOf(this.user.nUserID));
+                if (cached != null) {
+                    cached.nVolumeMediaFile = refVol;
+                }
             }
+        }
+        if (this.mediaVol != null) {
+            this.mediaVol.setContentDescription(getString(R.string.mediavolume) + ": " + progress + "%");
         }
     }
 
@@ -631,8 +640,12 @@ public class UserPropActivity extends AppCompatActivity implements TeamTalkConne
                 }
             }
 
-            this.voiceVol.setProgress(Utils.refVolumeToPercent(user.nVolumeVoice));
-            this.mediaVol.setProgress(Utils.refVolumeToPercent(user.nVolumeMediaFile));
+            int voicePct = Utils.refVolumeToPercent(user.nVolumeVoice);
+            int mediaPct = Utils.refVolumeToPercent(user.nVolumeMediaFile);
+            this.voiceVol.setProgress(voicePct);
+            this.voiceVol.setContentDescription(getString(R.string.voicevolume) + ": " + voicePct + "%");
+            this.mediaVol.setProgress(mediaPct);
+            this.mediaVol.setContentDescription(getString(R.string.mediavolume) + ": " + mediaPct + "%");
             this.voiceMute.setChecked((user.uUserState & UserState.USERSTATE_MUTE_VOICE) != 0);
             this.mediaMute.setChecked((user.uUserState & UserState.USERSTATE_MUTE_MEDIAFILE) != 0);
 

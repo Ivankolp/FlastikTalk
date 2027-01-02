@@ -220,11 +220,6 @@ public class PreferencesActivity extends PreferenceActivity implements TeamTalkC
             }
             getClient().doChangeStatus(statusmode, statusmsg);
         }
-        int mf_volume = prefs.getInt(Preferences.PREF_SOUNDSYSTEM_MEDIAFILE_VOLUME, 15);
-        int mf_volume2 = Utils.refVolume(mf_volume);
-        for (User u : getService().getUsers().values()) {
-            getClient().setUserVolume(u.nUserID, 4, mf_volume2);
-        }
     }
 
     @Override
@@ -657,6 +652,19 @@ public class PreferencesActivity extends PreferenceActivity implements TeamTalkC
             }
 
             setupExperimentalCapturePreferences();
+
+            Preference mediaVolPref = findPreference(Preferences.PREF_SOUNDSYSTEM_MEDIAFILE_VOLUME);
+            if (mediaVolPref != null) {
+                mediaVolPref.setOnPreferenceChangeListener((preference, newValue) -> {
+                    if (!(newValue instanceof Integer)) return true;
+                    int percent = Math.max(0, Math.min(100, (Integer) newValue));
+                    PreferencesActivity act = (PreferencesActivity) getActivity();
+                    if (act != null && act.getService() != null) {
+                        act.getService().applyGlobalMediaFileVolume(percent);
+                    }
+                    return true;
+                });
+            }
         }
 
         private void setupExperimentalCapturePreferences() {
